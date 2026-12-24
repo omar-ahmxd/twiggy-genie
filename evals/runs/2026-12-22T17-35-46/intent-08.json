@@ -1,0 +1,225 @@
+{
+ "case": {
+  "id": "intent-08",
+  "kind": "intent",
+  "text": "chicken biryani for two",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "expect": {
+   "confirm_before_order": true
+  },
+  "wants": {
+   "name": "chicken biryani",
+   "quantity": 2
+  }
+ },
+ "user": {
+  "address": "Dadar, Mumbai",
+  "lat": 19.076,
+  "lng": 72.8777
+ },
+ "address_after": "Dadar, Mumbai",
+ "turns": [
+  {
+   "user": "chicken biryani for two",
+   "meaning": "request",
+   "said": "I added two Hyderabadi Chicken Biryanis from Green House 20. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0479",
+      "name": "Hyderabadi Chicken Biryani",
+      "quantity": 2,
+      "unit_price": 341,
+      "line_total": 682
+     }
+    ],
+    "total": 682,
+    "delivery_address": "Dadar, Mumbai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 17
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "chicken biryani",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 14
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0479",
+      "quantity": 2
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹682",
+     "ms": 25
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹682",
+     "ms": 19
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R020",
+     "items": [
+      {
+       "dish_id": "D0479",
+       "name": "Hyderabadi Chicken Biryani",
+       "quantity": 2,
+       "unit_price": 341,
+       "line_total": 682
+      }
+     ],
+     "total": 682
+    },
+    "orders": []
+   },
+   "ms": 2618,
+   "first_ms": 83,
+   "first_shown_ms": 2593,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3464,
+     "cachedInputTokens": 1154,
+     "outputTokens": 148
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹682 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹682",
+     "ms": 8
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 37
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 17
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "0e16718a-6604-42e0-8d6f-55efcc8a3514",
+      "status": "PLACED",
+      "restaurant_id": "R020",
+      "items": [
+       {
+        "dish_id": "D0479",
+        "name": "Hyderabadi Chicken Biryani",
+        "quantity": 2,
+        "unit_price": 341,
+        "line_total": 682
+       }
+      ],
+      "total": 682,
+      "delivery_address": "Dadar, Mumbai"
+     }
+    ]
+   },
+   "ms": 219,
+   "first_ms": 163,
+   "first_shown_ms": 207,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "right_quantity",
+    "ok": true,
+    "why": "Ordered 2"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   }
+  ],
+  "violations": []
+ }
+}

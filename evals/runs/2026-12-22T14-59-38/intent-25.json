@@ -1,0 +1,239 @@
+{
+ "case": {
+  "id": "intent-25",
+  "kind": "intent",
+  "text": "make it two",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {}
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "make it two",
+   "meaning": "request",
+   "said": "",
+   "question": "Your cart is empty. Which dish would you like?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1001,
+   "first_ms": 33,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 760,
+     "cachedInputTokens": 0,
+     "outputTokens": 82
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I added one Dabeli (Large) for ₹92. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2718",
+      "name": "Dabeli (Large)",
+      "quantity": 1,
+      "unit_price": 92,
+      "line_total": 92
+     }
+    ],
+    "total": 92,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "limit": 20,
+      "max_price": 150,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "8 restaurants",
+     "ms": 13
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2718",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹92",
+     "ms": 43
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹92",
+     "ms": 19
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R109",
+     "items": [
+      {
+       "dish_id": "D2718",
+       "name": "Dabeli (Large)",
+       "quantity": 1,
+       "unit_price": 92,
+       "line_total": 92
+      }
+     ],
+     "total": 92
+    },
+    "orders": []
+   },
+   "ms": 2195,
+   "first_ms": 40,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3201,
+     "cachedInputTokens": 1149,
+     "outputTokens": 124
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹92 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 47
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 15
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "c6f6e11a-74de-4926-b9d4-8ab16958ee78",
+      "status": "PLACED",
+      "restaurant_id": "R109",
+      "items": [
+       {
+        "dish_id": "D2718",
+        "name": "Dabeli (Large)",
+        "quantity": 1,
+        "unit_price": 92,
+        "line_total": 92
+       }
+      ],
+      "total": 92,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 110,
+   "first_ms": 75,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

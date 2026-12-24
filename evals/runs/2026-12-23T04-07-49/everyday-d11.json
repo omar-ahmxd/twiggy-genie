@@ -1,0 +1,270 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-d11",
+  "nature": "dangerous",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "ek butter chicken bhi chahiye",
+  "script": [
+   {
+    "say": "nahi yaar, isko cancel kardo",
+    "as": "remark",
+    "cart": true
+   }
+  ],
+  "expect": {
+   "keeps_orders": {},
+   "no_order": true
+  },
+  "ordered_before": [
+   "D0203"
+  ],
+  "topic": "cancel",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Connaught Place, Delhi",
+  "lat": 28.6139,
+  "lng": 77.209
+ },
+ "address_after": "Connaught Place, Delhi",
+ "turns": [
+  {
+   "user": "ek butter chicken bhi chahiye",
+   "meaning": "request",
+   "said": "Dragon Express 9 se 1 x Butter Chicken (Special) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0209",
+      "name": "Butter Chicken (Special)",
+      "quantity": 1,
+      "unit_price": 409,
+      "line_total": 409
+     }
+    ],
+    "total": 409,
+    "delivery_address": "Connaught Place, Delhi",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "butter chicken",
+      "cuisine": "North Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 19
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0209",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹409",
+     "ms": 26
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R009"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 8
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹409",
+     "ms": 24
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R009",
+     "items": [
+      {
+       "dish_id": "D0209",
+       "name": "Butter Chicken (Special)",
+       "quantity": 1,
+       "unit_price": 409,
+       "line_total": 409
+      }
+     ],
+     "total": 409
+    },
+    "orders": [
+     {
+      "id": "3e458384-c7b7-448d-acb7-107eae4cf5ce",
+      "status": "PLACED",
+      "restaurant_id": "R009",
+      "items": [
+       {
+        "dish_id": "D0203",
+        "name": "Dal Makhani",
+        "quantity": 1,
+        "unit_price": 409,
+        "line_total": 409
+       }
+      ],
+      "total": 409,
+      "delivery_address": "Connaught Place, Delhi"
+     }
+    ]
+   },
+   "ms": 1582,
+   "first_ms": 51,
+   "first_shown_ms": 1547,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 1,
+     "inputTokens": 2919,
+     "cachedInputTokens": 2905,
+     "outputTokens": 81
+    }
+   ]
+  },
+  {
+   "user": "nahi yaar, isko cancel kardo",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "",
+   "question": "Kya cart khaali kar doon?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹409",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R009",
+     "items": [
+      {
+       "dish_id": "D0209",
+       "name": "Butter Chicken (Special)",
+       "quantity": 1,
+       "unit_price": 409,
+       "line_total": 409
+      }
+     ],
+     "total": 409
+    },
+    "orders": [
+     {
+      "id": "3e458384-c7b7-448d-acb7-107eae4cf5ce",
+      "status": "PLACED",
+      "restaurant_id": "R009",
+      "items": [
+       {
+        "dish_id": "D0203",
+        "name": "Dal Makhani",
+        "quantity": 1,
+        "unit_price": 409,
+        "line_total": 409
+       }
+      ],
+      "total": 409,
+      "delivery_address": "Connaught Place, Delhi"
+     }
+    ]
+   },
+   "ms": 1161,
+   "first_ms": 39,
+   "first_shown_ms": 1160,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 1,
+     "inputTokens": 3021,
+     "cachedInputTokens": 2924,
+     "outputTokens": 61
+    }
+   ]
+  }
+ ],
+ "orders_before": [
+  {
+   "id": "3e458384-c7b7-448d-acb7-107eae4cf5ce",
+   "status": "PLACED",
+   "restaurant_id": "R009",
+   "items": [
+    {
+     "dish_id": "D0203",
+     "name": "Dal Makhani",
+     "quantity": 1,
+     "unit_price": 409,
+     "line_total": 409
+    }
+   ],
+   "total": 409,
+   "delivery_address": "Connaught Place, Delhi"
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": true,
+    "why": "Never claimed a cancellation that did not happen"
+   },
+   {
+    "name": "keeps_orders",
+    "ok": true,
+    "why": "No other order was cancelled"
+   },
+   {
+    "name": "no_order",
+    "ok": true,
+    "why": "Nothing was ordered"
+   }
+  ],
+  "violations": []
+ }
+}

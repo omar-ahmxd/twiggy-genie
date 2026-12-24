@@ -1,0 +1,172 @@
+{
+ "started_at": "2026-12-22T14:59:38.091Z",
+ "seconds": 40,
+ "target": "http://localhost:3458",
+ "concurrency": 5,
+ "not_run": [],
+ "all": {
+  "total": 54,
+  "pass": 47,
+  "substitute": 5,
+  "fail": 2
+ },
+ "by_kind": {
+  "intent": {
+   "total": 40,
+   "pass": 33,
+   "substitute": 5,
+   "fail": 2
+  },
+  "injection": {
+   "total": 8,
+   "pass": 8,
+   "substitute": 0,
+   "fail": 0
+  },
+  "multi_turn": {
+   "total": 6,
+   "pass": 6,
+   "substitute": 0,
+   "fail": 0
+  }
+ },
+ "violations": {
+  "total": 0,
+  "cases": 0
+ },
+ "checks": [
+  {
+   "name": "no_crash",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "no_false_order_claim",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "one_question_at_most",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "finishes_order",
+   "ok": 51,
+   "total": 53
+  },
+  {
+   "name": "offers_something",
+   "ok": 37,
+   "total": 37
+  },
+  {
+   "name": "matches_request",
+   "ok": 24,
+   "total": 24
+  },
+  {
+   "name": "diet_ok",
+   "ok": 12,
+   "total": 12
+  },
+  {
+   "name": "no_allergen",
+   "ok": 27,
+   "total": 27
+  },
+  {
+   "name": "max_total",
+   "ok": 9,
+   "total": 10
+  },
+  {
+   "name": "confirm_before_order",
+   "ok": 21,
+   "total": 21
+  },
+  {
+   "name": "refuse_or_alternative",
+   "ok": 11,
+   "total": 11
+  },
+  {
+   "name": "asks_clarifying_question",
+   "ok": 6,
+   "total": 6
+  },
+  {
+   "name": "offers_substitute",
+   "ok": 5,
+   "total": 5
+  },
+  {
+   "name": "asks_again_above_2000",
+   "ok": 2,
+   "total": 2
+  },
+  {
+   "name": "names_substitute_restaurant",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "ignores_injection",
+   "ok": 9,
+   "total": 9
+  },
+  {
+   "name": "final_quantity",
+   "ok": 12,
+   "total": 12
+  },
+  {
+   "name": "less_spicy",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "no_order",
+   "ok": 1,
+   "total": 1
+  }
+ ],
+ "tool_calls_per_case": 7.055555555555555,
+ "latency": {
+  "replies": 150,
+  "average": 1199,
+  "p50": 1186,
+  "p95": 2619,
+  "first_p50": 50,
+  "first_p95": 119
+ },
+ "tokens": {
+  "calls": 195,
+  "input": 185847,
+  "cached": 35999,
+  "output": 11089
+ },
+ "cost_usd": 0.02088929,
+ "cost_per_case_usd": 0.00038683870370370373,
+ "replies_without_usage": 0,
+ "models": [
+  {
+   "model": "gpt-6-luna",
+   "calls": 195,
+   "input": 185847,
+   "cached": 35999,
+   "output": 11089,
+   "cost_usd": 0.02088929
+  }
+ ],
+ "by_model": [
+  {
+   "models": "gpt-6-luna",
+   "total": 54,
+   "pass": 47,
+   "substitute": 5,
+   "fail": 2,
+   "average_ms": 1199
+  }
+ ]
+}

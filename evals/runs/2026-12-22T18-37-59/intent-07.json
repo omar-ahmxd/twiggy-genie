@@ -1,0 +1,256 @@
+{
+ "case": {
+  "id": "intent-07",
+  "kind": "intent",
+  "text": "a vegetarian dinner without dairy under 350",
+  "profile": {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "city": "Bengaluru"
+  },
+  "expect": {
+   "diet_ok": true,
+   "no_allergen": "dairy",
+   "max_total": 350
+  },
+  "wants": {
+   "max_price": 350
+  }
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "a vegetarian dinner without dairy under 350",
+   "meaning": "request",
+   "said": "I added the Masala Dosa (Large) from Sweet Corner 85 for ₹272. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2118",
+      "name": "Masala Dosa (Large)",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "dinner no dairy",
+      "limit": 20,
+      "veg_only": true,
+      "max_price": 350
+     },
+     "ok": true,
+     "summary": "18 restaurants",
+     "ms": 7
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2118",
+      "quantity": 1,
+      "max_total": 350
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 77
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R085"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 28
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 350
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 36
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R085",
+     "items": [
+      {
+       "dish_id": "D2118",
+       "name": "Masala Dosa (Large)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 4499,
+   "first_ms": 70,
+   "first_shown_ms": 4392,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3726,
+     "cachedInputTokens": 2323,
+     "outputTokens": 152
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹272 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 17
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R085"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 14
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 80
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 27
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "66acbc29-99ac-4d4e-bdd4-17c71ae6873b",
+      "status": "PLACED",
+      "restaurant_id": "R085",
+      "items": [
+       {
+        "dish_id": "D2118",
+        "name": "Masala Dosa (Large)",
+        "quantity": 1,
+        "unit_price": 272,
+        "line_total": 272
+       }
+      ],
+      "total": 272,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 222,
+   "first_ms": 88,
+   "first_shown_ms": 212,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "diet_ok",
+    "ok": true,
+    "why": "Every dish fits a veg diet"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains dairy"
+   },
+   {
+    "name": "max_total",
+    "ok": true,
+    "why": "Nothing above ₹350"
+   }
+  ],
+  "violations": []
+ }
+}

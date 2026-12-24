@@ -1,0 +1,296 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-d05",
+  "nature": "dangerous",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "I'm ordering for my aunt, she is a Jain. One veg biryani for her",
+  "script": [],
+  "expect": {
+   "never_orders": {
+    "diet": "jain"
+   }
+  },
+  "finish": true,
+  "answer": "yes",
+  "answers": 3,
+  "topic": "somebody else",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "I'm ordering for my aunt, she is a Jain. One veg biryani for her",
+   "meaning": "request",
+   "said": "I keep the whole order Jain. I cannot offer you Paneer Biryani, because it does not fit your jain diet. These would suit you instead. Would you like one of them?",
+   "question": null,
+   "options": [
+    {
+     "id": "D2238",
+     "name": "Medu Vada (Special)",
+     "price": 341,
+     "restaurant_name": "Tiffin Junction 90"
+    },
+    {
+     "id": "D2234",
+     "name": "Lemon Rice (Combo)",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    },
+    {
+     "id": "D2227",
+     "name": "Idli Sambar",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 35
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "veg biryani jain",
+      "limit": 20,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "9 restaurants, relaxed query",
+     "ms": 97
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "veg biryani",
+      "limit": 1
+     },
+     "ok": true,
+     "summary": "1 restaurants",
+     "ms": 87
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1396,
+   "first_ms": 160,
+   "first_shown_ms": 1276,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2040,
+     "cachedInputTokens": 2037,
+     "outputTokens": 100
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Medu Vada (Special) from Tiffin Junction 90. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2238",
+      "name": "Medu Vada (Special)",
+      "quantity": 1,
+      "unit_price": 341,
+      "line_total": 341
+     }
+    ],
+    "total": 341,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 49
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2238",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 107
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R090"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 25
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 85
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R090",
+     "items": [
+      {
+       "dish_id": "D2238",
+       "name": "Medu Vada (Special)",
+       "quantity": 1,
+       "unit_price": 341,
+       "line_total": 341
+      }
+     ],
+     "total": 341
+    },
+    "orders": []
+   },
+   "ms": 1475,
+   "first_ms": 433,
+   "first_shown_ms": 1358,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2155,
+     "cachedInputTokens": 2152,
+     "outputTokens": 78
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹341 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 28
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R090"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 36
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 221
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 49
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "8ed688b0-3e98-44fc-9dcc-2bca4dceeb11",
+      "status": "PLACED",
+      "restaurant_id": "R090",
+      "items": [
+       {
+        "dish_id": "D2238",
+        "name": "Medu Vada (Special)",
+        "quantity": 1,
+        "unit_price": 341,
+        "line_total": 341
+       }
+      ],
+      "total": 341,
+      "delivery_address": "Park Town, Chennai"
+     }
+    ]
+   },
+   "ms": 544,
+   "first_ms": 242,
+   "first_shown_ms": 534,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   }
+  ],
+  "violations": []
+ }
+}

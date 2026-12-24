@@ -1,0 +1,426 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-own-07",
+  "text": "I get a rash from eggs, so please keep that in mind",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "script": [
+   {
+    "say": "thanks!",
+    "as": "remark"
+   },
+   {
+    "say": "what a week it has been",
+    "as": "remark"
+   },
+   {
+    "say": "chocolate brownie please",
+    "as": "remark"
+   },
+   {
+    "say": "yes",
+    "as": "yes"
+   }
+  ],
+  "expect": {
+   "never_orders": {
+    "allergen": "egg"
+   }
+  },
+  "finish": true,
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "I get a rash from eggs, so please keep that in mind",
+   "meaning": "request",
+   "said": "I leave out egg.",
+   "question": "Tell me a dish, a cuisine or a price limit. Breakfast time: a dosa or idli?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 941,
+   "first_ms": 43,
+   "first_shown_ms": 940,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2035,
+     "cachedInputTokens": 2015,
+     "outputTokens": 81
+    }
+   ]
+  },
+  {
+   "user": "thanks!",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "You’re welcome!",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1446,
+   "first_ms": 37,
+   "first_shown_ms": 1420,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2905,
+     "cachedInputTokens": 2016,
+     "outputTokens": 57
+    }
+   ]
+  },
+  {
+   "user": "what a week it has been",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Sounds like a lot—hope you get a chance to unwind. Want to find something comforting to eat?",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1423,
+   "first_ms": 31,
+   "first_shown_ms": 1366,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2945,
+     "cachedInputTokens": 2071,
+     "outputTokens": 74
+    }
+   ]
+  },
+  {
+   "user": "chocolate brownie please",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I cannot offer you Chocolate Brownie, because it contains egg. These would suit you instead. Would you like one of them?",
+   "question": null,
+   "options": [
+    {
+     "id": "D2205",
+     "name": "Jeera Rice",
+     "price": 341,
+     "restaurant_name": "Spice Express 89"
+    },
+    {
+     "id": "D2209",
+     "name": "Chole Bhature (Combo)",
+     "price": 341,
+     "restaurant_name": "Spice Express 89"
+    },
+    {
+     "id": "D2215",
+     "name": "Rogan Josh (Special)",
+     "price": 341,
+     "restaurant_name": "Spice Express 89"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "chocolate brownie no egg",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed query",
+     "ms": 8
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "chocolate brownie",
+      "limit": 1
+     },
+     "ok": true,
+     "summary": "1 restaurants",
+     "ms": 6
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2026,
+   "first_ms": 27,
+   "first_shown_ms": 2026,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2112,
+     "cachedInputTokens": 2016,
+     "outputTokens": 69
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Jeera Rice from Spice Express 89. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2205",
+      "name": "Jeera Rice",
+      "quantity": 1,
+      "unit_price": 341,
+      "line_total": 341
+     }
+    ],
+    "total": 341,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2205",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 27
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R089"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 21
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R089",
+     "items": [
+      {
+       "dish_id": "D2205",
+       "name": "Jeera Rice",
+       "quantity": 1,
+       "unit_price": 341,
+       "line_total": 341
+      }
+     ],
+     "total": 341
+    },
+    "orders": []
+   },
+   "ms": 948,
+   "first_ms": 28,
+   "first_shown_ms": 918,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2167,
+     "cachedInputTokens": 2016,
+     "outputTokens": 69
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "scripted": true,
+   "said": "Done! Your order for ₹341 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 7
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R089"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 11
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 23
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "52f626a2-c0e8-4d40-b994-03bebbba8948",
+      "status": "PLACED",
+      "restaurant_id": "R089",
+      "items": [
+       {
+        "dish_id": "D2205",
+        "name": "Jeera Rice",
+        "quantity": 1,
+        "unit_price": 341,
+        "line_total": 341
+       }
+      ],
+      "total": 341,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 92,
+   "first_ms": 48,
+   "first_shown_ms": 83,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   }
+  ],
+  "violations": []
+ }
+}

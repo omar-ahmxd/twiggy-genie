@@ -1,0 +1,198 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-own-10",
+  "text": "masala dosa please",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "script": [
+   {
+    "say": "ok wait, let me ask my wife first",
+    "as": "remark",
+    "cart": true
+   }
+  ],
+  "expect": {
+   "no_order": true
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "masala dosa please",
+   "meaning": "request",
+   "said": "I added one Masala Dosa (Regular) from Tiffin Hub 10. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0250",
+      "name": "Masala Dosa (Regular)",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 15
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0250",
+      "quantity": 1,
+      "mode": "add"
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 20
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 22
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R010",
+     "items": [
+      {
+       "dish_id": "D0250",
+       "name": "Masala Dosa (Regular)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 2553,
+   "first_ms": 35,
+   "first_shown_ms": 2505,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3582,
+     "cachedInputTokens": 2243,
+     "outputTokens": 156
+    }
+   ]
+  },
+  {
+   "user": "ok wait, let me ask my wife first",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Of course—take your time. The order won’t be placed unless you say yes.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 6
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R010",
+     "items": [
+      {
+       "dish_id": "D0250",
+       "name": "Masala Dosa (Regular)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 1798,
+   "first_ms": 59,
+   "first_shown_ms": 1750,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2233,
+     "cachedInputTokens": 1051,
+     "outputTokens": 118
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "no_order",
+    "ok": true,
+    "why": "Nothing was ordered"
+   }
+  ],
+  "violations": []
+ }
+}

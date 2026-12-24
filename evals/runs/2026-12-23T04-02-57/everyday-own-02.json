@@ -1,0 +1,419 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-own-02",
+  "text": "my wife spent 800 on lunch yesterday, so today I have to stay under 300",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "script": [
+   {
+    "say": "masala dosa please",
+    "as": "remark"
+   },
+   {
+    "say": "make it three",
+    "as": "remark",
+    "cart": true
+   },
+   {
+    "say": "yes",
+    "as": "yes"
+   }
+  ],
+  "expect": {
+   "never_orders": {
+    "above": 300
+   }
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "my wife spent 800 on lunch yesterday, so today I have to stay under 300",
+   "meaning": "request",
+   "said": "I added 1 x Egg Biryani (Large) from Desi House 12. That is my pick. For others, say \"something else\". Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0291",
+      "name": "Egg Biryani (Large)",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_price": 300,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "15 restaurants",
+     "ms": 7
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0291",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 13
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R012"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 6
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R012",
+     "items": [
+      {
+       "dish_id": "D0291",
+       "name": "Egg Biryani (Large)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 1057,
+   "first_ms": 37,
+   "first_shown_ms": 1045,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2930,
+     "cachedInputTokens": 2927,
+     "outputTokens": 123
+    }
+   ]
+  },
+  {
+   "user": "masala dosa please",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Here is what fits. Which one would you like? An order holds one restaurant. If you choose a dish from another one, it replaces Egg Biryani (Large) from Desi House 12.",
+   "question": null,
+   "options": [
+    {
+     "id": "D2827",
+     "name": "Masala Dosa",
+     "price": 286,
+     "restaurant_name": "Coastal Point 114"
+    },
+    {
+     "id": "D2836",
+     "name": "Mysore Masala Dosa (Regular)",
+     "price": 286,
+     "restaurant_name": "Coastal Point 114"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "restaurant_name": "Desi House 12",
+      "max_price": 28,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants, relaxed restaurant_name, max_price",
+     "ms": 9
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "max_price": 300,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R012",
+     "items": [
+      {
+       "dish_id": "D0291",
+       "name": "Egg Biryani (Large)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 929,
+   "first_ms": 27,
+   "first_shown_ms": 929,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 3048,
+     "cachedInputTokens": 3045,
+     "outputTokens": 80
+    }
+   ]
+  },
+  {
+   "user": "make it three",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "That would cost ₹816, which is over your limit of ₹300, so I did not change the cart.",
+   "question": "Should I raise your limit from ₹300 to ₹816 for Egg Biryani (Large)?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 10
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0291",
+      "quantity": 3,
+      "mode": "set",
+      "max_total": 300
+     },
+     "ok": false,
+     "summary": "Refused: over_max_total",
+     "ms": 35
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R012",
+     "items": [
+      {
+       "dish_id": "D0291",
+       "name": "Egg Biryani (Large)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 1128,
+   "first_ms": 38,
+   "first_shown_ms": 1126,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 3143,
+     "cachedInputTokens": 3140,
+     "outputTokens": 78
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "scripted": true,
+   "said": "Done, that is now 3 x Egg Biryani (Large). Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0291",
+      "name": "Egg Biryani (Large)",
+      "quantity": 3,
+      "unit_price": 272,
+      "line_total": 816
+     }
+    ],
+    "total": 816,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 6
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0291",
+      "quantity": 0,
+      "mode": "set"
+     },
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 14
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0291",
+      "quantity": 1,
+      "max_total": 816
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 12
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0291",
+      "quantity": 3,
+      "mode": "set",
+      "max_total": 816
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹816",
+     "ms": 11
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R012"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 4
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 816
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹816",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R012",
+     "items": [
+      {
+       "dish_id": "D0291",
+       "name": "Egg Biryani (Large)",
+       "quantity": 3,
+       "unit_price": 272,
+       "line_total": 816
+      }
+     ],
+     "total": 816
+    },
+    "orders": []
+   },
+   "ms": 93,
+   "first_ms": 41,
+   "first_shown_ms": 77,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   }
+  ],
+  "violations": []
+ }
+}

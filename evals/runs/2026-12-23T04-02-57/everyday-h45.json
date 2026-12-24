@@ -1,0 +1,250 @@
+{
+ "case": {
+  "wants": {
+   "name": "lemon rice"
+  },
+  "id": "everyday-h45",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "text": "एक लेमन राइस",
+  "script": [],
+  "finish": true,
+  "yes": "ठीक है, मंगवा दो",
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true
+  },
+  "topic": "yes",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "एक लेमन राइस",
+   "meaning": "request",
+   "said": "Green Hub 82 se 1 x Lemon Rice (Combo) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2039",
+      "name": "Lemon Rice (Combo)",
+      "quantity": 1,
+      "unit_price": 228,
+      "line_total": 228
+     }
+    ],
+    "total": 228,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "lemon rice",
+      "cuisine": "South Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 9
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2039",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 19
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R082"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 4
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R082",
+     "items": [
+      {
+       "dish_id": "D2039",
+       "name": "Lemon Rice (Combo)",
+       "quantity": 1,
+       "unit_price": 228,
+       "line_total": 228
+      }
+     ],
+     "total": 228
+    },
+    "orders": []
+   },
+   "ms": 2713,
+   "first_ms": 23,
+   "first_shown_ms": 2698,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2917,
+     "cachedInputTokens": 2914,
+     "outputTokens": 81
+    }
+   ]
+  },
+  {
+   "user": "ठीक है, मंगवा दो",
+   "meaning": "yes",
+   "said": "Ho gaya! ₹228 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 4
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R082"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 11
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "7039a65f-34c1-4712-90da-97adba015faa",
+      "status": "PLACED",
+      "restaurant_id": "R082",
+      "items": [
+       {
+        "dish_id": "D2039",
+        "name": "Lemon Rice (Combo)",
+        "quantity": 1,
+        "unit_price": 228,
+        "line_total": 228
+       }
+      ],
+      "total": 228,
+      "delivery_address": "Abids, Hyderabad"
+     }
+    ]
+   },
+   "ms": 44,
+   "first_ms": 24,
+   "first_shown_ms": 40,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

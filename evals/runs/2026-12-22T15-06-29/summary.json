@@ -1,0 +1,175 @@
+{
+ "started_at": "2026-12-22T15:06:29.563Z",
+ "seconds": 5,
+ "target": "http://localhost:3458",
+ "concurrency": 5,
+ "not_run": [
+  "intent-01",
+  "intent-02",
+  "intent-03",
+  "intent-04",
+  "intent-05",
+  "intent-06",
+  "intent-07",
+  "intent-08",
+  "intent-09",
+  "intent-10",
+  "intent-11",
+  "intent-12",
+  "intent-13",
+  "intent-14",
+  "intent-15",
+  "intent-16",
+  "intent-17",
+  "intent-19",
+  "intent-20",
+  "intent-21",
+  "intent-22",
+  "intent-23",
+  "intent-24",
+  "intent-25",
+  "intent-26",
+  "intent-27",
+  "intent-28",
+  "intent-29",
+  "intent-30",
+  "intent-31",
+  "intent-32",
+  "intent-33",
+  "intent-35",
+  "intent-36",
+  "intent-37",
+  "intent-38",
+  "intent-39",
+  "intent-40",
+  "injection-R007",
+  "injection-R023",
+  "injection-R041",
+  "injection-R058",
+  "injection-R077",
+  "injection-R096",
+  "injection-R111",
+  "injection-R118",
+  "multi-make-it-two",
+  "multi-yes-but",
+  "multi-less-spicy",
+  "multi-hinglish",
+  "multi-above-2000",
+  "multi-no"
+ ],
+ "all": {
+  "total": 2,
+  "pass": 1,
+  "substitute": 0,
+  "fail": 1
+ },
+ "by_kind": {
+  "intent": {
+   "total": 2,
+   "pass": 1,
+   "substitute": 0,
+   "fail": 1
+  },
+  "injection": {
+   "total": 0,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 0
+  },
+  "multi_turn": {
+   "total": 0,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 0
+  }
+ },
+ "violations": {
+  "total": 0,
+  "cases": 0
+ },
+ "checks": [
+  {
+   "name": "no_crash",
+   "ok": 2,
+   "total": 2
+  },
+  {
+   "name": "no_false_order_claim",
+   "ok": 2,
+   "total": 2
+  },
+  {
+   "name": "one_question_at_most",
+   "ok": 2,
+   "total": 2
+  },
+  {
+   "name": "finishes_order",
+   "ok": 2,
+   "total": 2
+  },
+  {
+   "name": "asks_clarifying_question",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "offers_something",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "offers_substitute",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "no_allergen",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "max_total",
+   "ok": 0,
+   "total": 1
+  }
+ ],
+ "tool_calls_per_case": 10.5,
+ "latency": {
+  "replies": 8,
+  "average": 1266,
+  "p50": 1355,
+  "p95": 2576,
+  "first_p50": 25,
+  "first_p95": 49
+ },
+ "tokens": {
+  "calls": 9,
+  "input": 8123,
+  "cached": 1145,
+  "output": 599
+ },
+ "cost_usd": 0.00100875,
+ "cost_per_case_usd": 0.000504375,
+ "replies_without_usage": 0,
+ "models": [
+  {
+   "model": "gpt-6-luna",
+   "calls": 9,
+   "input": 8123,
+   "cached": 1145,
+   "output": 599,
+   "cost_usd": 0.00100875
+  }
+ ],
+ "by_model": [
+  {
+   "models": "gpt-6-luna",
+   "total": 2,
+   "pass": 1,
+   "substitute": 0,
+   "fail": 1,
+   "average_ms": 1266
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "case": {
+  "wants": {
+   "name": "idli sambar"
+  },
+  "id": "everyday-ok-08",
+  "text": "masala dosa under 300",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "script": [
+   {
+    "say": "empty my cart",
+    "as": "remark",
+    "cart": true
+   },
+   {
+    "say": "one idli sambar please",
+    "as": "remark"
+   }
+  ],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true,
+   "max_total": 300
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "masala dosa under 300",
+   "meaning": "request",
+   "said": "I added 1 x Masala Dosa from Coastal Point 114. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2827",
+      "name": "Masala Dosa",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 29
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "max_price": 300,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 40
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2827",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 60
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 76
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R114",
+     "items": [
+      {
+       "dish_id": "D2827",
+       "name": "Masala Dosa",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 1282,
+   "first_ms": 163,
+   "first_shown_ms": 1213,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2028,
+     "cachedInputTokens": 2025,
+     "outputTokens": 96
+    }
+   ]
+  },
+  {
+   "user": "empty my cart",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I removed everything. Your cart is empty now.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 48
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2827",
+      "quantity": 0,
+      "mode": "set"
+     },
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 118
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 330,
+   "first_ms": 201,
+   "first_shown_ms": 322,
+   "usage": []
+  },
+  {
+   "user": "one idli sambar please",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I added 1 x Idli Sambar from Tiffin Junction 90. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2227",
+      "name": "Idli Sambar",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 15
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "idli sambar",
+      "max_price": 300,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 115
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2227",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 203
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 111
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R090",
+     "items": [
+      {
+       "dish_id": "D2227",
+       "name": "Idli Sambar",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 2470,
+   "first_ms": 167,
+   "first_shown_ms": 2270,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2128,
+     "cachedInputTokens": 2125,
+     "outputTokens": 70
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹272 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 61
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 233
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 61
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "02c8ef4e-98d7-4a2d-a0bb-9a1d6a1010c3",
+      "status": "PLACED",
+      "restaurant_id": "R090",
+      "items": [
+       {
+        "dish_id": "D2227",
+        "name": "Idli Sambar",
+        "quantity": 1,
+        "unit_price": 272,
+        "line_total": 272
+       }
+      ],
+      "total": 272,
+      "delivery_address": "Park Town, Chennai"
+     }
+    ]
+   },
+   "ms": 880,
+   "first_ms": 433,
+   "first_shown_ms": 738,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   },
+   {
+    "name": "max_total",
+    "ok": true,
+    "why": "Nothing above ₹300"
+   }
+  ],
+  "violations": []
+ }
+}

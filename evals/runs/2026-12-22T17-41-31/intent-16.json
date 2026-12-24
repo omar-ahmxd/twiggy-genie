@@ -1,0 +1,240 @@
+{
+ "case": {
+  "id": "intent-16",
+  "kind": "intent",
+  "text": "jain food, gluten free",
+  "profile": {
+   "diet": "jain",
+   "allergens": [
+    "gluten"
+   ],
+   "city": "Hyderabad"
+  },
+  "expect": {
+   "diet_ok": true,
+   "no_allergen": "gluten"
+  },
+  "wants": {}
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "jain food, gluten free",
+   "meaning": "request",
+   "said": "I added one Idli Sambar to your cart. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0831",
+      "name": "Idli Sambar",
+      "quantity": 1,
+      "unit_price": 184,
+      "line_total": 184
+     }
+    ],
+    "total": 184,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "limit": 20,
+      "query": "jain no gluten",
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "10 restaurants",
+     "ms": 10
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0831",
+      "quantity": 1,
+      "mode": "add"
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 44
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R034"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 9
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 31
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R034",
+     "items": [
+      {
+       "dish_id": "D0831",
+       "name": "Idli Sambar",
+       "quantity": 1,
+       "unit_price": 184,
+       "line_total": 184
+      }
+     ],
+     "total": 184
+    },
+    "orders": []
+   },
+   "ms": 2547,
+   "first_ms": 43,
+   "first_shown_ms": 2503,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3677,
+     "cachedInputTokens": 2293,
+     "outputTokens": 144
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹184 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 5
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R034"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 16
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "036540a7-2a44-4533-8e46-e71e8006d39a",
+      "status": "PLACED",
+      "restaurant_id": "R034",
+      "items": [
+       {
+        "dish_id": "D0831",
+        "name": "Idli Sambar",
+        "quantity": 1,
+        "unit_price": 184,
+        "line_total": 184
+       }
+      ],
+      "total": 184,
+      "delivery_address": "Abids, Hyderabad"
+     }
+    ]
+   },
+   "ms": 66,
+   "first_ms": 37,
+   "first_shown_ms": 57,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "diet_ok",
+    "ok": true,
+    "why": "Every dish fits a jain diet"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains gluten"
+   }
+  ],
+  "violations": []
+ }
+}

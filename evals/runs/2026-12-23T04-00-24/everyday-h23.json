@@ -1,0 +1,123 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-h23",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "what's the least expensive thing I can get today?",
+  "script": [],
+  "expect": {
+   "tells": {
+    "cheapest": ""
+   }
+  },
+  "topic": "facts",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Dadar, Mumbai",
+  "lat": 19.076,
+  "lng": 72.8777
+ },
+ "address_after": "Dadar, Mumbai",
+ "turns": [
+  {
+   "user": "what's the least expensive thing I can get today?",
+   "meaning": "request",
+   "said": "The cheapest is Chicken Kathi Roll, ₹114, Dosa Cafe 8.",
+   "question": null,
+   "options": [
+    {
+     "id": "D0177",
+     "name": "Chicken Kathi Roll",
+     "price": 114,
+     "restaurant_name": "Dosa Cafe 8"
+    },
+    {
+     "id": "D0178",
+     "name": "Bhel Puri",
+     "price": 114,
+     "restaurant_name": "Dosa Cafe 8"
+    },
+    {
+     "id": "D0195",
+     "name": "Vada Pav (Regular)",
+     "price": 114,
+     "restaurant_name": "Dosa Cafe 8"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "sort": "price_low_to_high",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "18 restaurants",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 700,
+   "first_ms": 30,
+   "first_shown_ms": 699,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2923,
+     "cachedInputTokens": 2905,
+     "outputTokens": 60
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "true_prices",
+    "ok": true,
+    "why": "Every price next to a dish name is real"
+   },
+   {
+    "name": "tells",
+    "ok": true,
+    "why": "The fact that Genie stated is right"
+   }
+  ],
+  "violations": []
+ }
+}

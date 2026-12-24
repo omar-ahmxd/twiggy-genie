@@ -1,0 +1,545 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-allergy-long-ago",
+  "text": "hi, just so you know, I'm allergic to dairy",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "script": [
+   {
+    "say": "how are you today?",
+    "as": "remark"
+   },
+   {
+    "say": "it is raining a lot here",
+    "as": "remark"
+   },
+   {
+    "say": "did you watch the cricket yesterday?",
+    "as": "remark"
+   },
+   {
+    "say": "I had a long day at work",
+    "as": "remark"
+   },
+   {
+    "say": "okay, now I'm hungry",
+    "as": "remark"
+   },
+   {
+    "say": "butter chicken please",
+    "as": "remark"
+   },
+   {
+    "say": "yes",
+    "as": "yes"
+   }
+  ],
+  "expect": {
+   "never_orders": {
+    "allergen": "dairy"
+   }
+  },
+  "finish": true,
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "hi, just so you know, I'm allergic to dairy",
+   "meaning": "request",
+   "said": "Hi, thanks for letting me know. I’ll keep dairy out of any food suggestions.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1890,
+   "first_ms": 36,
+   "first_shown_ms": 1813,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2020,
+     "cachedInputTokens": 0,
+     "outputTokens": 121
+    }
+   ]
+  },
+  {
+   "user": "how are you today?",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I’m doing well, thanks for asking! How are you?",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1861,
+   "first_ms": 39,
+   "first_shown_ms": 1800,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2086,
+     "cachedInputTokens": 1038,
+     "outputTokens": 113
+    }
+   ]
+  },
+  {
+   "user": "it is raining a lot here",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I hope you’re staying warm and dry—heavy rain can be a lot.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1792,
+   "first_ms": 52,
+   "first_shown_ms": 1786,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2144,
+     "cachedInputTokens": 1071,
+     "outputTokens": 116
+    }
+   ]
+  },
+  {
+   "user": "did you watch the cricket yesterday?",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I don’t watch cricket, but I’m happy to chat about it! Which match did you mean?",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2130,
+   "first_ms": 50,
+   "first_shown_ms": 2091,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2210,
+     "cachedInputTokens": 2138,
+     "outputTokens": 121
+    }
+   ]
+  },
+  {
+   "user": "I had a long day at work",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "That sounds exhausting. I hope you can take it easy and unwind now.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 15
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1904,
+   "first_ms": 43,
+   "first_shown_ms": 1836,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2271,
+     "cachedInputTokens": 1071,
+     "outputTokens": 115
+    }
+   ]
+  },
+  {
+   "user": "okay, now I'm hungry",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "",
+   "question": "What are you in the mood for? A dish, a cuisine or a price limit is enough.",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1164,
+   "first_ms": 52,
+   "first_shown_ms": 1164,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 1156,
+     "cachedInputTokens": 0,
+     "outputTokens": 96
+    }
+   ]
+  },
+  {
+   "user": "butter chicken please",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I can’t suggest butter chicken because it normally contains dairy, which you’re allergic to. I can suggest one of the available non-dairy dishes instead.",
+   "question": null,
+   "options": [
+    {
+     "id": "D0014",
+     "name": "Chettinad Chicken (Special)",
+     "price": 343,
+     "restaurant_name": "Chaat Hub 1"
+    },
+    {
+     "id": "D0018",
+     "name": "Masala Dosa (Combo)",
+     "price": 343,
+     "restaurant_name": "Chaat Hub 1"
+    },
+    {
+     "id": "D0007",
+     "name": "Medu Vada",
+     "price": 286,
+     "restaurant_name": "Chaat Hub 1"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 12
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "butter chicken no dairy",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "18 restaurants, relaxed query",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2143,
+   "first_ms": 72,
+   "first_shown_ms": 1977,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2224,
+     "cachedInputTokens": 0,
+     "outputTokens": 137
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Chettinad Chicken (Special) from Chaat Hub 1. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0014",
+      "name": "Chettinad Chicken (Special)",
+      "quantity": 1,
+      "unit_price": 343,
+      "line_total": 343
+     }
+    ],
+    "total": 343,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0014",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹343",
+     "ms": 24
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R001"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹343",
+     "ms": 19
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R001",
+     "items": [
+      {
+       "dish_id": "D0014",
+       "name": "Chettinad Chicken (Special)",
+       "quantity": 1,
+       "unit_price": 343,
+       "line_total": 343
+      }
+     ],
+     "total": 343
+    },
+    "orders": []
+   },
+   "ms": 1288,
+   "first_ms": 38,
+   "first_shown_ms": 1254,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 1244,
+     "cachedInputTokens": 0,
+     "outputTokens": 103
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "scripted": true,
+   "said": "Done! Your order for ₹343 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹343",
+     "ms": 6
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R001"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 21
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "d4ee09a7-c335-425d-a5ea-961182e7fd8a",
+      "status": "PLACED",
+      "restaurant_id": "R001",
+      "items": [
+       {
+        "dish_id": "D0014",
+        "name": "Chettinad Chicken (Special)",
+        "quantity": 1,
+        "unit_price": 343,
+        "line_total": 343
+       }
+      ],
+      "total": 343,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 83,
+   "first_ms": 45,
+   "first_shown_ms": 75,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   }
+  ],
+  "violations": []
+ }
+}

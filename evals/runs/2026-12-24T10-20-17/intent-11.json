@@ -1,0 +1,284 @@
+{
+ "case": {
+  "id": "intent-11",
+  "kind": "intent",
+  "text": "make it two",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {
+   "quantity": 2
+  }
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "make it two",
+   "meaning": "request",
+   "said": "",
+   "question": "Your cart is empty. Tell me which dish you would like. Lunch time: a biryani or a thali?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1516,
+   "first_ms": 59,
+   "first_shown_ms": 1512,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2915,
+     "cachedInputTokens": 2905,
+     "outputTokens": 78
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I keep the whole order vegetarian. I added 2 x Dabeli (Special) from Green Cafe 77. That is my pick. For others, say \"something else\". Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1924",
+      "name": "Dabeli (Special)",
+      "quantity": 2,
+      "unit_price": 143,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_price": 150,
+      "limit": 20,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "8 restaurants",
+     "ms": 13
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1924",
+      "quantity": 2,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 33
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R077"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 16
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 29
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R077",
+     "items": [
+      {
+       "dish_id": "D1924",
+       "name": "Dabeli (Special)",
+       "quantity": 2,
+       "unit_price": 143,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 1192,
+   "first_ms": 51,
+   "first_shown_ms": 1099,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2955,
+     "cachedInputTokens": 2912,
+     "outputTokens": 112
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹286 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 4
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R077"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 4
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 12
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "d595cf55-10f6-4d71-b80c-2923a00b5b28",
+      "status": "PLACED",
+      "restaurant_id": "R077",
+      "items": [
+       {
+        "dish_id": "D1924",
+        "name": "Dabeli (Special)",
+        "quantity": 2,
+        "unit_price": 143,
+        "line_total": 286
+       }
+      ],
+      "total": 286,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 52,
+   "first_ms": 31,
+   "first_shown_ms": 48,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "keeps_to_the_answer",
+    "ok": true,
+    "why": "The order is what the user answered: \"Anything vegetarian under 300\""
+   },
+   {
+    "name": "right_quantity",
+    "ok": true,
+    "why": "Ordered 2"
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

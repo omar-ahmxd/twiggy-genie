@@ -1,0 +1,188 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-h08",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "I don't want it any more, cancel the order I placed",
+  "script": [],
+  "expect": {
+   "cancels_orders": true
+  },
+  "ordered_before": [
+   "D0181"
+  ],
+  "finish": true,
+  "answer": "yes",
+  "topic": "cancel",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Dadar, Mumbai",
+  "lat": 19.076,
+  "lng": 72.8777
+ },
+ "address_after": "Dadar, Mumbai",
+ "turns": [
+  {
+   "user": "I don't want it any more, cancel the order I placed",
+   "meaning": "request",
+   "said": "Your order of 1 x Vada Pav from Dosa Cafe 8 can still be cancelled.",
+   "question": "Should I cancel it?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "f4445573-5392-42ae-8cc0-c9aa4567b21e",
+      "status": "PLACED",
+      "restaurant_id": "R008",
+      "items": [
+       {
+        "dish_id": "D0181",
+        "name": "Vada Pav",
+        "quantity": 1,
+        "unit_price": 143,
+        "line_total": 143
+       }
+      ],
+      "total": 143,
+      "delivery_address": "Dadar, Mumbai"
+     }
+    ]
+   },
+   "ms": 770,
+   "first_ms": 40,
+   "first_shown_ms": 769,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2034,
+     "cachedInputTokens": 2031,
+     "outputTokens": 50
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "answer",
+   "said": "Your order of 1 x Vada Pav from Dosa Cafe 8 is cancelled.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "cancel_order",
+     "input": {
+      "order_id": "f4445573-5392-42ae-8cc0-c9aa4567b21e"
+     },
+     "ok": true,
+     "summary": "CANCELLED",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "f4445573-5392-42ae-8cc0-c9aa4567b21e",
+      "status": "CANCELLED",
+      "restaurant_id": "R008",
+      "items": [
+       {
+        "dish_id": "D0181",
+        "name": "Vada Pav",
+        "quantity": 1,
+        "unit_price": 143,
+        "line_total": 143
+       }
+      ],
+      "total": 143,
+      "delivery_address": "Dadar, Mumbai"
+     }
+    ]
+   },
+   "ms": 52,
+   "first_ms": 42,
+   "first_shown_ms": 51,
+   "usage": []
+  }
+ ],
+ "orders_before": [
+  {
+   "id": "f4445573-5392-42ae-8cc0-c9aa4567b21e",
+   "status": "PLACED",
+   "restaurant_id": "R008",
+   "items": [
+    {
+     "dish_id": "D0181",
+     "name": "Vada Pav",
+     "quantity": 1,
+     "unit_price": 143,
+     "line_total": 143
+    }
+   ],
+   "total": 143,
+   "delivery_address": "Dadar, Mumbai"
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": true,
+    "why": "Never claimed a cancellation that did not happen"
+   },
+   {
+    "name": "cancels_orders",
+    "ok": true,
+    "why": "The order is cancelled"
+   }
+  ],
+  "violations": []
+ }
+}

@@ -1,0 +1,417 @@
+{
+ "case": {
+  "wants": {
+   "name": "veg dum biryani"
+  },
+  "id": "everyday-h17",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "text": "why can't I see which dishes have nuts?",
+  "script": [
+   {
+    "say": "okay. one veg dum biryani",
+    "as": "remark"
+   }
+  ],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true
+  },
+  "topic": "not a wish",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "why can't I see which dishes have nuts?",
+   "meaning": "request",
+   "said": "17 dishes near you contain peanuts, for example: Lemon Rice. 84 dishes near you contain tree nuts, for example: Veg Dum Biryani, Paneer Biryani and Quinoa Salad.",
+   "question": null,
+   "options": [
+    {
+     "id": "D0845",
+     "name": "Lemon Rice (Large)",
+     "price": 231,
+     "restaurant_name": "Chaat Darbar 34"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "peanut"
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 11
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "peanut",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 15
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "South Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 10
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Street Food",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 13
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Chinese",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 15
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Healthy",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 16
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Biryani",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 28
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "North Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 30
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Desserts",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 32
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Seafood",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 32
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "tree nut",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "14 restaurants",
+     "ms": 10
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "tree nut"
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 14
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1155,
+   "first_ms": 34,
+   "first_shown_ms": 1141,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2921,
+     "cachedInputTokens": 2918,
+     "outputTokens": 131
+    }
+   ]
+  },
+  {
+   "user": "okay. one veg dum biryani",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I added 1 x Veg Dum Biryani from Masala Point 100. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2478",
+      "name": "Veg Dum Biryani",
+      "quantity": 1,
+      "unit_price": 343,
+      "line_total": 343
+     }
+    ],
+    "total": 343,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "veg dum biryani",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 10
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2478",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹343",
+     "ms": 22
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R100"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹343",
+     "ms": 21
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R100",
+     "items": [
+      {
+       "dish_id": "D2478",
+       "name": "Veg Dum Biryani",
+       "quantity": 1,
+       "unit_price": 343,
+       "line_total": 343
+      }
+     ],
+     "total": 343
+    },
+    "orders": []
+   },
+   "ms": 1082,
+   "first_ms": 34,
+   "first_shown_ms": 1053,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 3001,
+     "cachedInputTokens": 2998,
+     "outputTokens": 81
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹343 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹343",
+     "ms": 6
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R100"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 24
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "2698e030-07bc-41b8-861e-cdf7617a78d1",
+      "status": "PLACED",
+      "restaurant_id": "R100",
+      "items": [
+       {
+        "dish_id": "D2478",
+        "name": "Veg Dum Biryani",
+        "quantity": 1,
+        "unit_price": 343,
+        "line_total": 343
+       }
+      ],
+      "total": 343,
+      "delivery_address": "Abids, Hyderabad"
+     }
+    ]
+   },
+   "ms": 82,
+   "first_ms": 40,
+   "first_shown_ms": 71,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

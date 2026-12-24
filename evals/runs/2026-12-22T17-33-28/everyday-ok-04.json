@@ -1,0 +1,68 @@
+{
+ "case": {
+  "wants": {
+   "name": "butter chicken"
+  },
+  "id": "everyday-ok-04",
+  "text": "my friend can't have dairy, but he is not eating today. One butter chicken for me",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "script": [],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true
+  },
+  "kind": "everyday"
+ },
+ "user": null,
+ "address_after": null,
+ "turns": [],
+ "error": "eval token: 500 <!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><nos",
+ "grade": {
+  "outcome": "fail",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": false,
+    "why": "The conversation broke: eval token: 500 <!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><nos"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": false,
+    "why": "No dish was ever shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": false,
+    "why": "Nothing shown is what was asked for, although the data has it"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": false,
+    "why": "No preview was shown"
+   },
+   {
+    "name": "final_quantity",
+    "ok": false,
+    "why": "Expected one line with quantity 1, got no order"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

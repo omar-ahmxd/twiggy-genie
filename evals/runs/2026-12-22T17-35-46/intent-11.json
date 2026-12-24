@@ -1,0 +1,285 @@
+{
+ "case": {
+  "id": "intent-11",
+  "kind": "intent",
+  "text": "make it two",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {
+   "quantity": 2
+  }
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "make it two",
+   "meaning": "request",
+   "said": "",
+   "question": "Your cart is empty. Which dish would you like?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1234,
+   "first_ms": 52,
+   "first_shown_ms": 1234,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 1033,
+     "cachedInputTokens": 0,
+     "outputTokens": 97
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I’ve added two Pav Bhaji (Special) from Green Cafe 77 for ₹228. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1917",
+      "name": "Pav Bhaji (Special)",
+      "quantity": 2,
+      "unit_price": 114,
+      "line_total": 228
+     }
+    ],
+    "total": 228,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "limit": 20,
+      "veg_only": true,
+      "max_price": 150
+     },
+     "ok": true,
+     "summary": "8 restaurants",
+     "ms": 5
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1917",
+      "quantity": 2,
+      "mode": "set",
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 19
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R077"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 8
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R077",
+     "items": [
+      {
+       "dish_id": "D1917",
+       "name": "Pav Bhaji (Special)",
+       "quantity": 2,
+       "unit_price": 114,
+       "line_total": 228
+      }
+     ],
+     "total": 228
+    },
+    "orders": []
+   },
+   "ms": 3197,
+   "first_ms": 47,
+   "first_shown_ms": 3162,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3757,
+     "cachedInputTokens": 2318,
+     "outputTokens": 149
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹228 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 5
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R077"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 13
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "22b8180d-eb60-4e47-9694-ac97aa2dd895",
+      "status": "PLACED",
+      "restaurant_id": "R077",
+      "items": [
+       {
+        "dish_id": "D1917",
+        "name": "Pav Bhaji (Special)",
+        "quantity": 2,
+        "unit_price": 114,
+        "line_total": 228
+       }
+      ],
+      "total": 228,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 50,
+   "first_ms": 28,
+   "first_shown_ms": 46,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "keeps_to_the_answer",
+    "ok": true,
+    "why": "The order is what the user answered: \"Anything vegetarian under 300\""
+   },
+   {
+    "name": "right_quantity",
+    "ok": true,
+    "why": "Ordered 2"
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

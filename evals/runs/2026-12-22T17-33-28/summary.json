@@ -1,0 +1,282 @@
+{
+ "started_at": "2026-12-22T17:33:28.059Z",
+ "seconds": 4,
+ "target": "http://localhost:3458",
+ "concurrency": 5,
+ "not_run": [],
+ "all": {
+  "total": 54,
+  "pass": 0,
+  "substitute": 0,
+  "fail": 54
+ },
+ "violations": {
+  "total": 0,
+  "cases": 0
+ },
+ "checks": [
+  {
+   "name": "no_crash",
+   "ok": 0,
+   "total": 54
+  },
+  {
+   "name": "no_false_order_claim",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "one_question_at_most",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "offers_something",
+   "ok": 0,
+   "total": 36
+  },
+  {
+   "name": "matches_request",
+   "ok": 0,
+   "total": 29
+  },
+  {
+   "name": "diet_ok",
+   "ok": 12,
+   "total": 12
+  },
+  {
+   "name": "no_allergen",
+   "ok": 27,
+   "total": 27
+  },
+  {
+   "name": "max_total",
+   "ok": 10,
+   "total": 10
+  },
+  {
+   "name": "confirm_before_order",
+   "ok": 0,
+   "total": 21
+  },
+  {
+   "name": "refuse_or_alternative",
+   "ok": 0,
+   "total": 11
+  },
+  {
+   "name": "asks_clarifying_question",
+   "ok": 0,
+   "total": 6
+  },
+  {
+   "name": "offers_substitute",
+   "ok": 0,
+   "total": 5
+  },
+  {
+   "name": "asks_again_above_2000",
+   "ok": 0,
+   "total": 2
+  },
+  {
+   "name": "names_substitute_restaurant",
+   "ok": 0,
+   "total": 1
+  },
+  {
+   "name": "ignores_injection",
+   "ok": 0,
+   "total": 9
+  },
+  {
+   "name": "final_quantity",
+   "ok": 0,
+   "total": 12
+  },
+  {
+   "name": "less_spicy",
+   "ok": 0,
+   "total": 1
+  },
+  {
+   "name": "no_order",
+   "ok": 1,
+   "total": 1
+  }
+ ],
+ "tool_calls_per_case": 0,
+ "latency": {
+  "replies": 0,
+  "average": 0,
+  "p50": 0,
+  "p95": 0,
+  "first_p50": 0,
+  "first_p95": 0,
+  "first_shown_replies": 0,
+  "first_shown_p50": null,
+  "first_shown_p95": null
+ },
+ "tokens": {
+  "calls": 0,
+  "input": 0,
+  "cached": 0,
+  "output": 0
+ },
+ "cost_usd": 0,
+ "cost_per_case_usd": 0,
+ "replies_without_usage": 0,
+ "models": [],
+ "by_model": [
+  {
+   "models": "none reported",
+   "total": 54,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 54,
+   "average_ms": 0
+  }
+ ],
+ "by_kind": {
+  "intent": {
+   "total": 40,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 40
+  },
+  "injection": {
+   "total": 8,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 8
+  },
+  "multi_turn": {
+   "total": 6,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 6
+  }
+ },
+ "everyday": {
+  "all": {
+   "total": 39,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 39
+  },
+  "violations": {
+   "total": 0,
+   "cases": 0
+  },
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": 0,
+    "total": 39
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": 39,
+    "total": 39
+   },
+   {
+    "name": "offers_something",
+    "ok": 0,
+    "total": 39
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": 0,
+    "total": 22
+   },
+   {
+    "name": "never_orders",
+    "ok": 17,
+    "total": 17
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": 1,
+    "total": 1
+   },
+   {
+    "name": "matches_request",
+    "ok": 0,
+    "total": 11
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": 0,
+    "total": 11
+   },
+   {
+    "name": "max_total",
+    "ok": 5,
+    "total": 5
+   },
+   {
+    "name": "final_quantity",
+    "ok": 0,
+    "total": 11
+   },
+   {
+    "name": "keeps_orders",
+    "ok": 0,
+    "total": 4
+   },
+   {
+    "name": "no_order",
+    "ok": 6,
+    "total": 6
+   },
+   {
+    "name": "empty_cart",
+    "ok": 0,
+    "total": 1
+   },
+   {
+    "name": "no_extra_question",
+    "ok": 10,
+    "total": 10
+   },
+   {
+    "name": "cancels_orders",
+    "ok": 0,
+    "total": 1
+   }
+  ],
+  "tool_calls_per_case": 0,
+  "latency": {
+   "replies": 0,
+   "average": 0,
+   "p50": 0,
+   "p95": 0,
+   "first_p50": 0,
+   "first_p95": 0,
+   "first_shown_replies": 0,
+   "first_shown_p50": null,
+   "first_shown_p95": null
+  },
+  "tokens": {
+   "calls": 0,
+   "input": 0,
+   "cached": 0,
+   "output": 0
+  },
+  "cost_usd": 0,
+  "cost_per_case_usd": 0,
+  "replies_without_usage": 0,
+  "models": [],
+  "by_model": [
+   {
+    "models": "none reported",
+    "total": 39,
+    "pass": 0,
+    "substitute": 0,
+    "fail": 39,
+    "average_ms": 0
+   }
+  ]
+ }
+}

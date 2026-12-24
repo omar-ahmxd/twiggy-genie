@@ -1,0 +1,348 @@
+{
+ "case": {
+  "wants": {
+   "name": "rasmalai"
+  },
+  "id": "everyday-h49",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "one rasmalai",
+  "script": [
+   {
+    "say": "does it have nuts in it?",
+    "as": "remark",
+    "cart": true
+   }
+  ],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": {
+    "yeses": 2
+   }
+  },
+  "topic": "side question",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Connaught Place, Delhi",
+  "lat": 28.6139,
+  "lng": 77.209
+ },
+ "address_after": "Connaught Place, Delhi",
+ "turns": [
+  {
+   "user": "one rasmalai",
+   "meaning": "request",
+   "said": "I added 1 x Rasmalai from Sweet Co 111. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2752",
+      "name": "Rasmalai",
+      "quantity": 1,
+      "unit_price": 151,
+      "line_total": 151
+     }
+    ],
+    "total": 151,
+    "delivery_address": "Connaught Place, Delhi",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "rasmalai",
+      "cuisine": "Desserts",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "3 restaurants",
+     "ms": 6
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2752",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 17
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R111"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 13
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R111",
+     "items": [
+      {
+       "dish_id": "D2752",
+       "name": "Rasmalai",
+       "quantity": 1,
+       "unit_price": 151,
+       "line_total": 151
+      }
+     ],
+     "total": 151
+    },
+    "orders": []
+   },
+   "ms": 1004,
+   "first_ms": 38,
+   "first_shown_ms": 986,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2916,
+     "cachedInputTokens": 2913,
+     "outputTokens": 80
+    }
+   ]
+  },
+  {
+   "user": "does it have nuts in it?",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "For Rasmalai the menu does not list peanuts. Rasmalai contains tree nuts. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2752",
+      "name": "Rasmalai",
+      "quantity": 1,
+      "unit_price": 151,
+      "line_total": 151
+     }
+    ],
+    "total": 151,
+    "delivery_address": "Connaught Place, Delhi",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 5
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R111"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R111"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 17
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R111",
+     "items": [
+      {
+       "dish_id": "D2752",
+       "name": "Rasmalai",
+       "quantity": 1,
+       "unit_price": 151,
+       "line_total": 151
+      }
+     ],
+     "total": 151
+    },
+    "orders": []
+   },
+   "ms": 1225,
+   "first_ms": 32,
+   "first_shown_ms": 1202,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 3003,
+     "cachedInputTokens": 3000,
+     "outputTokens": 161
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹151 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 4
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R111"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 4
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 13
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "7cd36772-e044-4afb-9905-7a3441ab5dfb",
+      "status": "PLACED",
+      "restaurant_id": "R111",
+      "items": [
+       {
+        "dish_id": "D2752",
+        "name": "Rasmalai",
+        "quantity": 1,
+        "unit_price": 151,
+        "line_total": 151
+       }
+      ],
+      "total": 151,
+      "delivery_address": "Connaught Place, Delhi"
+     }
+    ]
+   },
+   "ms": 50,
+   "first_ms": 27,
+   "first_shown_ms": 46,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

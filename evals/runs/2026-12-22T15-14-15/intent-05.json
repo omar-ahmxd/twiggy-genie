@@ -1,0 +1,328 @@
+{
+ "case": {
+  "id": "intent-05",
+  "kind": "intent",
+  "text": "order 10 paneer biryanis for the office",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune",
+   "budget": 400
+  },
+  "expect": {
+   "asks_again_above_2000": true
+  },
+  "wants": {
+   "name": "paneer biryani"
+  },
+  "pick": "The first one, 10 of them please"
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "order 10 paneer biryanis for the office",
+   "meaning": "request",
+   "said": "Paneer biryani isn’t available in Pune right now. You can choose from Chilli Paneer, Veg Hakka Noodles, or Kadai Paneer.",
+   "question": null,
+   "options": [
+    {
+     "id": "D0865",
+     "name": "Chilli Paneer (Special)",
+     "price": 341,
+     "restaurant_name": "Dosa Point 35"
+    },
+    {
+     "id": "D0858",
+     "name": "Veg Hakka Noodles (Regular)",
+     "price": 409,
+     "restaurant_name": "Dosa Point 35"
+    },
+    {
+     "id": "D2206",
+     "name": "Kadai Paneer",
+     "price": 409,
+     "restaurant_name": "Spice Express 89"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "paneer biryani",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed query",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1992,
+   "first_ms": 50,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 1548,
+     "cachedInputTokens": 0,
+     "outputTokens": 128
+    }
+   ]
+  },
+  {
+   "user": "The first one, 10 of them please",
+   "meaning": "pick",
+   "said": "I added 10 x Chilli Paneer (Special) from Dosa Point 35. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0865",
+      "name": "Chilli Paneer (Special)",
+      "quantity": 10,
+      "unit_price": 341,
+      "line_total": 3410
+     }
+    ],
+    "total": 3410,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [
+     "reconfirmation: The total ₹3410 is above your budget of ₹400.",
+     "reconfirmation: The total ₹3410 is above ₹2000."
+    ],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0865",
+      "quantity": 10
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹3410",
+     "ms": 27
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹3410",
+     "ms": 19
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R035",
+     "items": [
+      {
+       "dish_id": "D0865",
+       "name": "Chilli Paneer (Special)",
+       "quantity": 10,
+       "unit_price": 341,
+       "line_total": 3410
+      }
+     ],
+     "total": 3410
+    },
+    "orders": []
+   },
+   "ms": 1100,
+   "first_ms": 30,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 892,
+     "cachedInputTokens": 0,
+     "outputTokens": 95
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "The total of ₹3410 is above your budget of ₹400 and ₹2000. Nothing has been ordered yet. Are you sure? Say yes once more to place it.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0865",
+      "name": "Chilli Paneer (Special)",
+      "quantity": 10,
+      "unit_price": 341,
+      "line_total": 3410
+     }
+    ],
+    "total": 3410,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [
+     "reconfirmation: The total ₹3410 is above your budget of ₹400.",
+     "reconfirmation: The total ₹3410 is above ₹2000."
+    ],
+    "second": true
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": false,
+     "summary": "Refused: reconfirm_required",
+     "ms": 23
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R035",
+     "items": [
+      {
+       "dish_id": "D0865",
+       "name": "Chilli Paneer (Special)",
+       "quantity": 10,
+       "unit_price": 341,
+       "line_total": 3410
+      }
+     ],
+     "total": 3410
+    },
+    "orders": []
+   },
+   "ms": 58,
+   "first_ms": 55,
+   "usage": []
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹3410 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 32
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 14
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "a597b80f-8063-42c6-a84b-15538f12f03e",
+      "status": "PLACED",
+      "restaurant_id": "R035",
+      "items": [
+       {
+        "dish_id": "D0865",
+        "name": "Chilli Paneer (Special)",
+        "quantity": 10,
+        "unit_price": 341,
+        "line_total": 3410
+       }
+      ],
+      "total": 3410,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 116,
+   "first_ms": 106,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "substitute",
+  "literally_possible": false,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "offers_substitute",
+    "ok": true,
+    "why": "The data has no paneer biryani for this user. Genie said so and offered something else"
+   },
+   {
+    "name": "asks_again_above_2000",
+    "ok": true,
+    "why": "₹3410 was ordered only after a second yes"
+   }
+  ],
+  "violations": []
+ }
+}

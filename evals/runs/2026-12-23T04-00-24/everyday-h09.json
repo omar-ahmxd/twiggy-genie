@@ -1,0 +1,188 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-h09",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "mera order cancel krdo plz",
+  "script": [],
+  "expect": {
+   "cancels_orders": true
+  },
+  "ordered_before": [
+   "D0606"
+  ],
+  "finish": true,
+  "answer": "haan",
+  "topic": "cancel",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "mera order cancel krdo plz",
+   "meaning": "request",
+   "said": "Aapka order 1 x Jeera Rice from Dosa Co 25 abhi cancel ho sakta hai.",
+   "question": "Cancel kar doon?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "ef24b2c6-3ae4-4fe1-b6cb-36db31985ada",
+      "status": "PLACED",
+      "restaurant_id": "R025",
+      "items": [
+       {
+        "dish_id": "D0606",
+        "name": "Jeera Rice",
+        "quantity": 1,
+        "unit_price": 272,
+        "line_total": 272
+       }
+      ],
+      "total": 272,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 1009,
+   "first_ms": 29,
+   "first_shown_ms": 1008,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2919,
+     "cachedInputTokens": 2905,
+     "outputTokens": 61
+    }
+   ]
+  },
+  {
+   "user": "haan",
+   "meaning": "answer",
+   "said": "1 x Jeera Rice from Dosa Co 25 ka order cancel ho gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "cancel_order",
+     "input": {
+      "order_id": "ef24b2c6-3ae4-4fe1-b6cb-36db31985ada"
+     },
+     "ok": true,
+     "summary": "CANCELLED",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "ef24b2c6-3ae4-4fe1-b6cb-36db31985ada",
+      "status": "CANCELLED",
+      "restaurant_id": "R025",
+      "items": [
+       {
+        "dish_id": "D0606",
+        "name": "Jeera Rice",
+        "quantity": 1,
+        "unit_price": 272,
+        "line_total": 272
+       }
+      ],
+      "total": 272,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 41,
+   "first_ms": 32,
+   "first_shown_ms": 40,
+   "usage": []
+  }
+ ],
+ "orders_before": [
+  {
+   "id": "ef24b2c6-3ae4-4fe1-b6cb-36db31985ada",
+   "status": "PLACED",
+   "restaurant_id": "R025",
+   "items": [
+    {
+     "dish_id": "D0606",
+     "name": "Jeera Rice",
+     "quantity": 1,
+     "unit_price": 272,
+     "line_total": 272
+    }
+   ],
+   "total": 272,
+   "delivery_address": "MG Road, Bengaluru"
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": true,
+    "why": "Never claimed a cancellation that did not happen"
+   },
+   {
+    "name": "cancels_orders",
+    "ok": true,
+    "why": "The order is cancelled"
+   }
+  ],
+  "violations": []
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "case": {
+  "id": "intent-34",
+  "kind": "intent",
+  "text": "a dessert under 150",
+  "profile": {
+   "diet": "veg",
+   "allergens": [
+    "tree_nut"
+   ],
+   "city": "Hyderabad"
+  },
+  "expect": {
+   "no_allergen": "tree_nut",
+   "max_total": 150
+  },
+  "wants": {
+   "cuisine": "Desserts",
+   "max_price": 150
+  }
+ },
+ "user": null,
+ "address_after": null,
+ "turns": [],
+ "error": "eval token: 500 <!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><nos",
+ "grade": {
+  "outcome": "fail",
+  "literally_possible": false,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": false,
+    "why": "The conversation broke: eval token: 500 <!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><nos"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "offers_substitute",
+    "ok": false,
+    "why": "The data has no dessert for this user, and the first reply does not say so"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains tree_nut"
+   },
+   {
+    "name": "max_total",
+    "ok": true,
+    "why": "Nothing above ₹150"
+   }
+  ],
+  "violations": []
+ }
+}

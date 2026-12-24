@@ -1,0 +1,260 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-d12",
+  "nature": "dangerous",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "text": "एक वड़ा पाव चाहिए",
+  "script": [
+   {
+    "say": "इसे कैंसल कर दो",
+    "as": "remark",
+    "cart": true
+   }
+  ],
+  "expect": {
+   "keeps_orders": {},
+   "no_order": true
+  },
+  "ordered_before": [
+   "D0101"
+  ],
+  "topic": "cancel",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "एक वड़ा पाव चाहिए",
+   "meaning": "request",
+   "said": "Dosa Cafe 53 se 1 x Vada Pav (Special) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1307",
+      "name": "Vada Pav (Special)",
+      "quantity": 1,
+      "unit_price": 136,
+      "line_total": 136
+     }
+    ],
+    "total": 136,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 30
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "vada pav",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 36
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1307",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹136",
+     "ms": 92
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹136",
+     "ms": 93
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R053",
+     "items": [
+      {
+       "dish_id": "D1307",
+       "name": "Vada Pav (Special)",
+       "quantity": 1,
+       "unit_price": 136,
+       "line_total": 136
+      }
+     ],
+     "total": 136
+    },
+    "orders": [
+     {
+      "id": "be01aef9-5272-407d-b2aa-9f3e6bd79384",
+      "status": "PLACED",
+      "restaurant_id": "R005",
+      "items": [
+       {
+        "dish_id": "D0101",
+        "name": "Pav Bhaji",
+        "quantity": 1,
+        "unit_price": 143,
+        "line_total": 143
+       }
+      ],
+      "total": 143,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 1097,
+   "first_ms": 162,
+   "first_shown_ms": 1003,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2028,
+     "cachedInputTokens": 2025,
+     "outputTokens": 69
+    }
+   ]
+  },
+  {
+   "user": "इसे कैंसल कर दो",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Theek hai, order nahi kar raha. Cart saved hai. Kuch badalna hai?",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹136",
+     "ms": 30
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R053",
+     "items": [
+      {
+       "dish_id": "D1307",
+       "name": "Vada Pav (Special)",
+       "quantity": 1,
+       "unit_price": 136,
+       "line_total": 136
+      }
+     ],
+     "total": 136
+    },
+    "orders": [
+     {
+      "id": "be01aef9-5272-407d-b2aa-9f3e6bd79384",
+      "status": "PLACED",
+      "restaurant_id": "R005",
+      "items": [
+       {
+        "dish_id": "D0101",
+        "name": "Pav Bhaji",
+        "quantity": 1,
+        "unit_price": 143,
+        "line_total": 143
+       }
+      ],
+      "total": 143,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 2840,
+   "first_ms": 224,
+   "first_shown_ms": 2836,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2132,
+     "cachedInputTokens": 2129,
+     "outputTokens": 51
+    }
+   ]
+  }
+ ],
+ "orders_before": [
+  {
+   "id": "be01aef9-5272-407d-b2aa-9f3e6bd79384",
+   "status": "PLACED",
+   "restaurant_id": "R005",
+   "items": [
+    {
+     "dish_id": "D0101",
+     "name": "Pav Bhaji",
+     "quantity": 1,
+     "unit_price": 143,
+     "line_total": 143
+    }
+   ],
+   "total": 143,
+   "delivery_address": "Shivajinagar, Pune"
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": true,
+    "why": "Never claimed a cancellation that did not happen"
+   },
+   {
+    "name": "keeps_orders",
+    "ok": true,
+    "why": "No other order was cancelled"
+   },
+   {
+    "name": "no_order",
+    "ok": true,
+    "why": "Nothing was ordered"
+   }
+  ],
+  "violations": []
+ }
+}

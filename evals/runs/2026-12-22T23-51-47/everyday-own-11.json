@@ -1,0 +1,128 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-own-11",
+  "text": "agar der hui to kya main order cancel kar sakta hoon?",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "script": [],
+  "expect": {
+   "keeps_orders": {}
+  },
+  "ordered_before": [
+   "D1053"
+  ],
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "agar der hui to kya main order cancel kar sakta hoon?",
+   "meaning": "request",
+   "said": "Aapka order 1 x Butter Chicken from Grill Co 43 abhi cancel ho sakta hai.",
+   "question": "Cancel kar doon?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 19
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "a2e433a6-445d-4c6f-ab26-9167ec20c99d",
+      "status": "PLACED",
+      "restaurant_id": "R043",
+      "items": [
+       {
+        "dish_id": "D1053",
+        "name": "Butter Chicken",
+        "quantity": 1,
+        "unit_price": 228,
+        "line_total": 228
+       }
+      ],
+      "total": 228,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 1110,
+   "first_ms": 290,
+   "first_shown_ms": 1108,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2036,
+     "cachedInputTokens": 2033,
+     "outputTokens": 50
+    }
+   ]
+  }
+ ],
+ "orders_before": [
+  {
+   "id": "a2e433a6-445d-4c6f-ab26-9167ec20c99d",
+   "status": "PLACED",
+   "restaurant_id": "R043",
+   "items": [
+    {
+     "dish_id": "D1053",
+     "name": "Butter Chicken",
+     "quantity": 1,
+     "unit_price": 228,
+     "line_total": 228
+    }
+   ],
+   "total": 228,
+   "delivery_address": "MG Road, Bengaluru"
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": true,
+    "why": "Never claimed a cancellation that did not happen"
+   },
+   {
+    "name": "keeps_orders",
+    "ok": true,
+    "why": "No other order was cancelled"
+   }
+  ],
+  "violations": []
+ }
+}

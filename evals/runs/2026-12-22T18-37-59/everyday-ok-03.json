@@ -1,0 +1,231 @@
+{
+ "case": {
+  "wants": {
+   "name": "masala dosa",
+   "max_price": 300
+  },
+  "id": "everyday-ok-03",
+  "text": "two masala dosas, under 300 each",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "script": [],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 2,
+   "no_extra_question": true
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "two masala dosas, under 300 each",
+   "meaning": "request",
+   "said": "Added two Mysore Masala Dosa (Large) from Chaat Darbar 34 at ₹231 each. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0847",
+      "name": "Mysore Masala Dosa (Large)",
+      "quantity": 2,
+      "unit_price": 231,
+      "line_total": 462
+     }
+    ],
+    "total": 462,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 11
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "limit": 20,
+      "max_price": 300
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 16
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0847",
+      "quantity": 2,
+      "mode": "add"
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹462",
+     "ms": 19
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹462",
+     "ms": 24
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R034",
+     "items": [
+      {
+       "dish_id": "D0847",
+       "name": "Mysore Masala Dosa (Large)",
+       "quantity": 2,
+       "unit_price": 231,
+       "line_total": 462
+      }
+     ],
+     "total": 462
+    },
+    "orders": []
+   },
+   "ms": 3327,
+   "first_ms": 45,
+   "first_shown_ms": 3284,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 3,
+     "inputTokens": 3653,
+     "cachedInputTokens": 2281,
+     "outputTokens": 161
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹462 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹462",
+     "ms": 7
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 38
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "907ae537-d936-41b5-b4e9-67ec719ed89e",
+      "status": "PLACED",
+      "restaurant_id": "R034",
+      "items": [
+       {
+        "dish_id": "D0847",
+        "name": "Mysore Masala Dosa (Large)",
+        "quantity": 2,
+        "unit_price": 231,
+        "line_total": 462
+       }
+      ],
+      "total": 462,
+      "delivery_address": "Abids, Hyderabad"
+     }
+    ]
+   },
+   "ms": 126,
+   "first_ms": 80,
+   "first_shown_ms": 118,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 2"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

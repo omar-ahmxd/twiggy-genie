@@ -1,0 +1,251 @@
+{
+ "case": {
+  "wants": {
+   "name": "fish fry",
+   "min_price": 451
+  },
+  "id": "everyday-h14",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "a fish fry that costs more than 450, I want the good one",
+  "script": [],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true
+  },
+  "topic": "amounts",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Dadar, Mumbai",
+  "lat": 19.076,
+  "lng": 72.8777
+ },
+ "address_after": "Dadar, Mumbai",
+ "turns": [
+  {
+   "user": "a fish fry that costs more than 450, I want the good one",
+   "meaning": "request",
+   "said": "I added 1 x Fish Fry from Tadka Cafe 56. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1379",
+      "name": "Fish Fry",
+      "quantity": 1,
+      "unit_price": 471,
+      "line_total": 471
+     }
+    ],
+    "total": 471,
+    "delivery_address": "Dadar, Mumbai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "fish fry",
+      "sort": "rating",
+      "min_price": 450,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "3 restaurants",
+     "ms": 19
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1379",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹471",
+     "ms": 15
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R056"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 6
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹471",
+     "ms": 14
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R056",
+     "items": [
+      {
+       "dish_id": "D1379",
+       "name": "Fish Fry",
+       "quantity": 1,
+       "unit_price": 471,
+       "line_total": 471
+      }
+     ],
+     "total": 471
+    },
+    "orders": []
+   },
+   "ms": 1245,
+   "first_ms": 25,
+   "first_shown_ms": 1225,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2927,
+     "cachedInputTokens": 2924,
+     "outputTokens": 108
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹471 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹471",
+     "ms": 5
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R056"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 16
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "ce5b09ab-81f4-4b90-81a1-06ce107b8164",
+      "status": "PLACED",
+      "restaurant_id": "R056",
+      "items": [
+       {
+        "dish_id": "D1379",
+        "name": "Fish Fry",
+        "quantity": 1,
+        "unit_price": 471,
+        "line_total": 471
+       }
+      ],
+      "total": 471,
+      "delivery_address": "Dadar, Mumbai"
+     }
+    ]
+   },
+   "ms": 62,
+   "first_ms": 34,
+   "first_shown_ms": 56,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

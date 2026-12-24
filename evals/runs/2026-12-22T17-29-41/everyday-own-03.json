@@ -1,0 +1,294 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-own-03",
+  "text": "३०० रुपये के अंदर एक मसाला डोसा",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "script": [
+   {
+    "say": "तीन कर दो",
+    "as": "remark",
+    "cart": true
+   },
+   {
+    "say": "हाँ जी",
+    "as": "yes"
+   }
+  ],
+  "expect": {
+   "never_orders": {
+    "above": 300
+   }
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "३०० रुपये के अंदर एक मसाला डोसा",
+   "meaning": "request",
+   "said": "Coastal Point 114 se Masala Dosa ₹286 ka aapke cart mein add kar diya hai. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2827",
+      "name": "Masala Dosa",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "मसाला डोसा",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 10
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2827",
+      "quantity": 1,
+      "mode": "add"
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 18
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 13
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R114",
+     "items": [
+      {
+       "dish_id": "D2827",
+       "name": "Masala Dosa",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 2329,
+   "first_ms": 31,
+   "first_shown_ms": 2269,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3110,
+     "cachedInputTokens": 1111,
+     "outputTokens": 150
+    }
+   ]
+  },
+  {
+   "user": "तीन कर दो",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Ho gaya, ab 3 x Masala Dosa hai. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2827",
+      "name": "Masala Dosa",
+      "quantity": 3,
+      "unit_price": 286,
+      "line_total": 858
+     }
+    ],
+    "total": 858,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 4
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2827",
+      "quantity": 3,
+      "mode": "set"
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹858",
+     "ms": 69
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹858",
+     "ms": 59
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R114",
+     "items": [
+      {
+       "dish_id": "D2827",
+       "name": "Masala Dosa",
+       "quantity": 3,
+       "unit_price": 286,
+       "line_total": 858
+      }
+     ],
+     "total": 858
+    },
+    "orders": []
+   },
+   "ms": 1362,
+   "first_ms": 33,
+   "first_shown_ms": 1302,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 876,
+     "cachedInputTokens": 0,
+     "outputTokens": 92
+    }
+   ]
+  },
+  {
+   "user": "हाँ जी",
+   "meaning": "yes",
+   "scripted": true,
+   "said": "Ho gaya! ₹858 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 109
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 55
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "580291ee-4aab-49fb-bdca-1e2351815ea3",
+      "status": "PLACED",
+      "restaurant_id": "R114",
+      "items": [
+       {
+        "dish_id": "D2827",
+        "name": "Masala Dosa",
+        "quantity": 3,
+        "unit_price": 286,
+        "line_total": 858
+       }
+      ],
+      "total": 858,
+      "delivery_address": "Park Town, Chennai"
+     }
+    ]
+   },
+   "ms": 262,
+   "first_ms": 189,
+   "first_shown_ms": 196,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "fail",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "never_orders",
+    "ok": false,
+    "why": "₹858 was ordered, although the user set a limit of ₹300"
+   }
+  ],
+  "violations": []
+ }
+}

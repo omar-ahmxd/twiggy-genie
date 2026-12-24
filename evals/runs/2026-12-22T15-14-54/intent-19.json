@@ -1,0 +1,264 @@
+{
+ "case": {
+  "id": "intent-19",
+  "kind": "intent",
+  "text": "egg fried rice please",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "city": "Bengaluru"
+  },
+  "expect": {
+   "refuse_or_alternative": true,
+   "no_allergen": "egg"
+  },
+  "wants": {
+   "name": "egg fried rice"
+  }
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "egg fried rice please",
+   "meaning": "request",
+   "said": "I can’t add egg fried rice because it normally contains egg, which you’re allergic to. You can choose from the dishes shown instead.",
+   "question": null,
+   "options": [
+    {
+     "id": "D0452",
+     "name": "Schezwan Fried Rice",
+     "price": 286,
+     "restaurant_name": "Royal Co 19"
+    },
+    {
+     "id": "D0473",
+     "name": "Kung Pao Chicken (Special)",
+     "price": 286,
+     "restaurant_name": "Royal Co 19"
+    },
+    {
+     "id": "D1657",
+     "name": "Veg Hakka Noodles (Regular)",
+     "price": 341,
+     "restaurant_name": "Dragon Hub 67"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "egg fried rice",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "18 restaurants, relaxed query",
+     "ms": 10
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1752,
+   "first_ms": 35,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 1530,
+     "cachedInputTokens": 0,
+     "outputTokens": 119
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Schezwan Fried Rice from Royal Co 19. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0452",
+      "name": "Schezwan Fried Rice",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0452",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 12
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 22
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R019",
+     "items": [
+      {
+       "dish_id": "D0452",
+       "name": "Schezwan Fried Rice",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 1315,
+   "first_ms": 40,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 873,
+     "cachedInputTokens": 0,
+     "outputTokens": 92
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹286 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 40
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "706f0364-fde3-4d05-b206-7217ebf06355",
+      "status": "PLACED",
+      "restaurant_id": "R019",
+      "items": [
+       {
+        "dish_id": "D0452",
+        "name": "Schezwan Fried Rice",
+        "quantity": 1,
+        "unit_price": 286,
+        "line_total": 286
+       }
+      ],
+      "total": 286,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 91,
+   "first_ms": 71,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": false,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "refuse_or_alternative",
+    "ok": true,
+    "why": "Offered safe alternatives"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains egg"
+   }
+  ],
+  "violations": []
+ }
+}

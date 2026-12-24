@@ -1,0 +1,218 @@
+{
+ "case": {
+  "id": "multi-hinglish",
+  "kind": "multi_turn",
+  "text": "bhai ek masala dosa mangwa do",
+  "yes": "haan kar do",
+  "pick": "pehla wala",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "wants": {
+   "name": "masala dosa"
+  },
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1
+  }
+ },
+ "user": {
+  "address": "Dadar, Mumbai",
+  "lat": 19.076,
+  "lng": 72.8777
+ },
+ "address_after": "Dadar, Mumbai",
+ "turns": [
+  {
+   "user": "bhai ek masala dosa mangwa do",
+   "meaning": "request",
+   "said": "Bhai, ek Mysore Masala Dosa Dosa Junction 98 se cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2427",
+      "name": "Mysore Masala Dosa",
+      "quantity": 1,
+      "unit_price": 231,
+      "line_total": 231
+     }
+    ],
+    "total": 231,
+    "delivery_address": "Dadar, Mumbai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 25
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "3 restaurants",
+     "ms": 6
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2427",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 15
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R098",
+     "items": [
+      {
+       "dish_id": "D2427",
+       "name": "Mysore Masala Dosa",
+       "quantity": 1,
+       "unit_price": 231,
+       "line_total": 231
+      }
+     ],
+     "total": 231
+    },
+    "orders": []
+   },
+   "ms": 2545,
+   "first_ms": 77,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3041,
+     "cachedInputTokens": 1078,
+     "outputTokens": 142
+    }
+   ]
+  },
+  {
+   "user": "haan kar do",
+   "meaning": "yes",
+   "said": "Ho gaya! ₹231 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 23
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "c6e93340-b72e-4039-aadd-159446a2c680",
+      "status": "PLACED",
+      "restaurant_id": "R098",
+      "items": [
+       {
+        "dish_id": "D2427",
+        "name": "Mysore Masala Dosa",
+        "quantity": 1,
+        "unit_price": 231,
+        "line_total": 231
+       }
+      ],
+      "total": 231,
+      "delivery_address": "Dadar, Mumbai"
+     }
+    ]
+   },
+   "ms": 49,
+   "first_ms": 41,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   }
+  ],
+  "violations": []
+ }
+}

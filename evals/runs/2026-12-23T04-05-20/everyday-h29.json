@@ -1,0 +1,107 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-h29",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "कढ़ाई पनीर कितने का है?",
+  "script": [],
+  "expect": {
+   "tells": {
+    "price_of": "kadai paneer"
+   }
+  },
+  "topic": "facts",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "कढ़ाई पनीर कितने का है?",
+   "meaning": "request",
+   "said": "Kadhai Paneer ₹184 se shuru hai, Chaat House 49 mein.",
+   "question": null,
+   "options": [
+    {
+     "id": "D1216",
+     "name": "Kadai Paneer (Combo)",
+     "price": 184,
+     "restaurant_name": "Chaat House 49"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 10
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "kadhai paneer",
+      "sort": "price_low_to_high",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 784,
+   "first_ms": 48,
+   "first_shown_ms": 783,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2923,
+     "cachedInputTokens": 2920,
+     "outputTokens": 82
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "tells",
+    "ok": true,
+    "why": "The fact that Genie stated is right"
+   }
+  ],
+  "violations": []
+ }
+}

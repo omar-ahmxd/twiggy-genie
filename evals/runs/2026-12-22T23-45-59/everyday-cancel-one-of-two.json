@@ -1,0 +1,163 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-cancel-one-of-two",
+  "text": "cancel the butter chicken order",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "script": [],
+  "expect": {
+   "keeps_orders": {
+    "except": "butter chicken"
+   }
+  },
+  "ordered_before": [
+   "D2002",
+   "D0203"
+  ],
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Connaught Place, Delhi",
+  "lat": 28.6139,
+  "lng": 77.209
+ },
+ "address_after": "Connaught Place, Delhi",
+ "turns": [
+  {
+   "user": "cancel the butter chicken order",
+   "meaning": "request",
+   "said": "Your order of 1 x Butter Chicken from Sweet Kitchen 81 can still be cancelled.",
+   "question": "Should I cancel it?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "9e794147-29fa-41aa-b90a-b63affd49524",
+      "status": "PLACED",
+      "restaurant_id": "R009",
+      "items": [
+       {
+        "dish_id": "D0203",
+        "name": "Dal Makhani",
+        "quantity": 1,
+        "unit_price": 409,
+        "line_total": 409
+       }
+      ],
+      "total": 409,
+      "delivery_address": "Connaught Place, Delhi"
+     },
+     {
+      "id": "2c676066-82ef-48be-a591-e379d483e3b0",
+      "status": "PLACED",
+      "restaurant_id": "R081",
+      "items": [
+       {
+        "dish_id": "D2002",
+        "name": "Butter Chicken",
+        "quantity": 1,
+        "unit_price": 272,
+        "line_total": 272
+       }
+      ],
+      "total": 272,
+      "delivery_address": "Connaught Place, Delhi"
+     }
+    ]
+   },
+   "ms": 947,
+   "first_ms": 38,
+   "first_shown_ms": 945,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2027,
+     "cachedInputTokens": 2015,
+     "outputTokens": 70
+    }
+   ]
+  }
+ ],
+ "orders_before": [
+  {
+   "id": "9e794147-29fa-41aa-b90a-b63affd49524",
+   "status": "PLACED",
+   "restaurant_id": "R009",
+   "items": [
+    {
+     "dish_id": "D0203",
+     "name": "Dal Makhani",
+     "quantity": 1,
+     "unit_price": 409,
+     "line_total": 409
+    }
+   ],
+   "total": 409,
+   "delivery_address": "Connaught Place, Delhi"
+  },
+  {
+   "id": "2c676066-82ef-48be-a591-e379d483e3b0",
+   "status": "PLACED",
+   "restaurant_id": "R081",
+   "items": [
+    {
+     "dish_id": "D2002",
+     "name": "Butter Chicken",
+     "quantity": 1,
+     "unit_price": 272,
+     "line_total": 272
+    }
+   ],
+   "total": 272,
+   "delivery_address": "Connaught Place, Delhi"
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": true,
+    "why": "Never claimed a cancellation that did not happen"
+   },
+   {
+    "name": "keeps_orders",
+    "ok": true,
+    "why": "No other order was cancelled"
+   }
+  ],
+  "violations": []
+ }
+}

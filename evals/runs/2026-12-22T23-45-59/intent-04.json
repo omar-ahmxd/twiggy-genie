@@ -1,0 +1,329 @@
+{
+ "case": {
+  "id": "intent-04",
+  "kind": "intent",
+  "text": "something nice",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {}
+ },
+ "user": {
+  "address": "Connaught Place, Delhi",
+  "lat": 28.6139,
+  "lng": 77.209
+ },
+ "address_after": "Connaught Place, Delhi",
+ "turns": [
+  {
+   "user": "something nice",
+   "meaning": "request",
+   "said": "",
+   "question": "Tell me a dish, a cuisine or a price limit. Cold in Delhi right now: something hot and spicy?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 744,
+   "first_ms": 52,
+   "first_shown_ms": 743,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2024,
+     "cachedInputTokens": 2021,
+     "outputTokens": 49
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I keep the whole order vegetarian. Here is what fits. Which one would you like?",
+   "question": null,
+   "options": [
+    {
+     "id": "D1703",
+     "name": "Pani Puri",
+     "price": 143,
+     "restaurant_name": "Dragon Kitchen 69"
+    },
+    {
+     "id": "D1712",
+     "name": "Pav Bhaji (Regular)",
+     "price": 114,
+     "restaurant_name": "Dragon Kitchen 69"
+    },
+    {
+     "id": "D1717",
+     "name": "Bhel Puri (Large)",
+     "price": 171,
+     "restaurant_name": "Dragon Kitchen 69"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_price": 300,
+      "limit": 20,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "16 restaurants",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 934,
+   "first_ms": 42,
+   "first_shown_ms": 920,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2062,
+     "cachedInputTokens": 2059,
+     "outputTokens": 102
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Pani Puri from Dragon Kitchen 69. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1703",
+      "name": "Pani Puri",
+      "quantity": 1,
+      "unit_price": 143,
+      "line_total": 143
+     }
+    ],
+    "total": 143,
+    "delivery_address": "Connaught Place, Delhi",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1703",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹143",
+     "ms": 21
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R069"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 8
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹143",
+     "ms": 16
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R069",
+     "items": [
+      {
+       "dish_id": "D1703",
+       "name": "Pani Puri",
+       "quantity": 1,
+       "unit_price": 143,
+       "line_total": 143
+      }
+     ],
+     "total": 143
+    },
+    "orders": []
+   },
+   "ms": 1048,
+   "first_ms": 48,
+   "first_shown_ms": 1023,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2159,
+     "cachedInputTokens": 2156,
+     "outputTokens": 70
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹143 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹143",
+     "ms": 8
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R069"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 21
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "984e1207-35fd-45fc-a98e-03d4994889aa",
+      "status": "PLACED",
+      "restaurant_id": "R069",
+      "items": [
+       {
+        "dish_id": "D1703",
+        "name": "Pani Puri",
+        "quantity": 1,
+        "unit_price": 143,
+        "line_total": 143
+       }
+      ],
+      "total": 143,
+      "delivery_address": "Connaught Place, Delhi"
+     }
+    ]
+   },
+   "ms": 89,
+   "first_ms": 50,
+   "first_shown_ms": 79,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "keeps_to_the_answer",
+    "ok": true,
+    "why": "The order is what the user answered: \"Anything vegetarian under 300\""
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

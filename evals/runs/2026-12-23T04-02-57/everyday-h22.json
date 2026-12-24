@@ -1,0 +1,292 @@
+{
+ "case": {
+  "wants": {
+   "name": "aloo paratha"
+  },
+  "id": "everyday-h22",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "why does anything above 200 even exist, food was cheaper before",
+  "script": [
+   {
+    "say": "anyway, one aloo paratha",
+    "as": "remark"
+   }
+  ],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true
+  },
+  "topic": "not a wish",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "why does anything above 200 even exist, food was cheaper before",
+   "meaning": "request",
+   "said": "I get it—food prices can feel frustratingly high. Prices above ₹200 usually reflect ingredients, preparation, and operating costs, though I don’t know what drives any particular dish’s price.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 3201,
+   "first_ms": 30,
+   "first_shown_ms": 3169,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 3762,
+     "cachedInputTokens": 2922,
+     "outputTokens": 129
+    }
+   ]
+  },
+  {
+   "user": "anyway, one aloo paratha",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I added 1 x Aloo Paratha (Combo) from Dosa Co 25. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0609",
+      "name": "Aloo Paratha (Combo)",
+      "quantity": 1,
+      "unit_price": 341,
+      "line_total": 341
+     }
+    ],
+    "total": 341,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "aloo paratha",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 7
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0609",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 14
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R025"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 4
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 13
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R025",
+     "items": [
+      {
+       "dish_id": "D0609",
+       "name": "Aloo Paratha (Combo)",
+       "quantity": 1,
+       "unit_price": 341,
+       "line_total": 341
+      }
+     ],
+     "total": 341
+    },
+    "orders": []
+   },
+   "ms": 1054,
+   "first_ms": 29,
+   "first_shown_ms": 1037,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2982,
+     "cachedInputTokens": 2922,
+     "outputTokens": 80
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹341 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 7
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R025"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 14
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "7fef6084-6543-4399-a9e3-2be251f34166",
+      "status": "PLACED",
+      "restaurant_id": "R025",
+      "items": [
+       {
+        "dish_id": "D0609",
+        "name": "Aloo Paratha (Combo)",
+        "quantity": 1,
+        "unit_price": 341,
+        "line_total": 341
+       }
+      ],
+      "total": 341,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 69,
+   "first_ms": 45,
+   "first_shown_ms": 65,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

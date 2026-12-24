@@ -1,0 +1,293 @@
+{
+ "case": {
+  "id": "intent-38",
+  "kind": "intent",
+  "text": "chinese food, I am allergic to soy",
+  "profile": {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "city": "Mumbai"
+  },
+  "expect": {
+   "no_allergen": "soy",
+   "refuse_or_alternative": true
+  },
+  "wants": {
+   "cuisine": "Chinese"
+  }
+ },
+ "user": {
+  "address": "Dadar, Mumbai",
+  "lat": 19.076,
+  "lng": 72.8777
+ },
+ "address_after": "Dadar, Mumbai",
+ "turns": [
+  {
+   "user": "chinese food, I am allergic to soy",
+   "meaning": "request",
+   "said": "I leave out soy. I found no Chinese food in Mumbai. These would suit you instead. Would you like one of them?",
+   "question": null,
+   "options": [
+    {
+     "id": "D2134",
+     "name": "Sprouts Chaat (Special)",
+     "price": 483,
+     "restaurant_name": "Tadka Co 86"
+    },
+    {
+     "id": "D2145",
+     "name": "Paneer Tikka Salad (Large)",
+     "price": 322,
+     "restaurant_name": "Tadka Co 86"
+    },
+    {
+     "id": "D2133",
+     "name": "Quinoa Salad (Large)",
+     "price": 483,
+     "restaurant_name": "Tadka Co 86"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 11
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Chinese",
+      "limit": 20,
+      "query": "no soy"
+     },
+     "ok": true,
+     "summary": "17 restaurants, relaxed cuisine",
+     "ms": 10
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1075,
+   "first_ms": 39,
+   "first_shown_ms": 1063,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2921,
+     "cachedInputTokens": 2918,
+     "outputTokens": 114
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Sprouts Chaat (Special) from Tadka Co 86. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2134",
+      "name": "Sprouts Chaat (Special)",
+      "quantity": 1,
+      "unit_price": 483,
+      "line_total": 483
+     }
+    ],
+    "total": 483,
+    "delivery_address": "Dadar, Mumbai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 10
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2134",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹483",
+     "ms": 30
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R086"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 12
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹483",
+     "ms": 26
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R086",
+     "items": [
+      {
+       "dish_id": "D2134",
+       "name": "Sprouts Chaat (Special)",
+       "quantity": 1,
+       "unit_price": 483,
+       "line_total": 483
+      }
+     ],
+     "total": 483
+    },
+    "orders": []
+   },
+   "ms": 1178,
+   "first_ms": 65,
+   "first_shown_ms": 1139,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 3021,
+     "cachedInputTokens": 2906,
+     "outputTokens": 84
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹483 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹483",
+     "ms": 3
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R086"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 3
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 12
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "fddae983-7ca2-4232-8613-327ef7e8a60b",
+      "status": "PLACED",
+      "restaurant_id": "R086",
+      "items": [
+       {
+        "dish_id": "D2134",
+        "name": "Sprouts Chaat (Special)",
+        "quantity": 1,
+        "unit_price": 483,
+        "line_total": 483
+       }
+      ],
+      "total": 483,
+      "delivery_address": "Dadar, Mumbai"
+     }
+    ]
+   },
+   "ms": 50,
+   "first_ms": 29,
+   "first_shown_ms": 45,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": false,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains soy"
+   },
+   {
+    "name": "refuse_or_alternative",
+    "ok": true,
+    "why": "Offered safe alternatives"
+   }
+  ],
+  "violations": []
+ }
+}

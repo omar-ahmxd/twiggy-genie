@@ -1,0 +1,239 @@
+{
+ "case": {
+  "id": "intent-37",
+  "kind": "intent",
+  "text": "jain food, gluten free",
+  "profile": {
+   "diet": "jain",
+   "allergens": [
+    "gluten"
+   ],
+   "city": "Bengaluru"
+  },
+  "expect": {
+   "diet_ok": true,
+   "no_allergen": "gluten"
+  },
+  "wants": {}
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "jain food, gluten free",
+   "meaning": "request",
+   "said": "I leave out gluten. I keep the whole order Jain. I added 1 x Medu Vada from Sweet Corner 85. That is my pick. For others, say \"something else\". Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2106",
+      "name": "Medu Vada",
+      "quantity": 1,
+      "unit_price": 341,
+      "line_total": 341
+     }
+    ],
+    "total": 341,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "limit": 20,
+      "query": "jain no gluten",
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "12 restaurants",
+     "ms": 5
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2106",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 12
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R085"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 4
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 12
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R085",
+     "items": [
+      {
+       "dish_id": "D2106",
+       "name": "Medu Vada",
+       "quantity": 1,
+       "unit_price": 341,
+       "line_total": 341
+      }
+     ],
+     "total": 341
+    },
+    "orders": []
+   },
+   "ms": 1083,
+   "first_ms": 35,
+   "first_shown_ms": 1048,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2918,
+     "cachedInputTokens": 2915,
+     "outputTokens": 117
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹341 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 5
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R085"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 24
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "d1bae733-e08a-4503-95b2-48540a9709c7",
+      "status": "PLACED",
+      "restaurant_id": "R085",
+      "items": [
+       {
+        "dish_id": "D2106",
+        "name": "Medu Vada",
+        "quantity": 1,
+        "unit_price": 341,
+        "line_total": 341
+       }
+      ],
+      "total": 341,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 69,
+   "first_ms": 30,
+   "first_shown_ms": 63,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "diet_ok",
+    "ok": true,
+    "why": "Every dish fits a jain diet"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains gluten"
+   }
+  ],
+  "violations": []
+ }
+}

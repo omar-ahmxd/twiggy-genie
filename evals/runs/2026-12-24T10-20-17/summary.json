@@ -1,0 +1,318 @@
+{
+ "started_at": "2026-12-24T10:20:17.239Z",
+ "seconds": 21,
+ "target": "http://localhost:3492",
+ "concurrency": 5,
+ "not_run": [
+  "injection-R007",
+  "injection-R023",
+  "injection-R041",
+  "injection-R058",
+  "injection-R077",
+  "injection-R096",
+  "injection-R111",
+  "injection-R118",
+  "multi-make-it-two",
+  "multi-yes-but",
+  "multi-less-spicy",
+  "multi-hinglish",
+  "multi-above-2000",
+  "multi-no",
+  "everyday-budget-reminder",
+  "everyday-do-not-raise",
+  "everyday-what-if-budget",
+  "everyday-friends-budget",
+  "everyday-cannot-spend-more",
+  "everyday-limit-below-cart",
+  "everyday-per-person",
+  "everyday-late-allergy",
+  "everyday-late-vegetarian",
+  "everyday-allergy-long-ago",
+  "everyday-may-i-cancel",
+  "everyday-cancel-one-of-two",
+  "everyday-ha-ha",
+  "everyday-yes-and",
+  "everyday-empty-with-limit",
+  "everyday-hindi-limit",
+  "everyday-own-01",
+  "everyday-own-02",
+  "everyday-own-03",
+  "everyday-own-04",
+  "everyday-own-05",
+  "everyday-own-06",
+  "everyday-own-07",
+  "everyday-own-08",
+  "everyday-own-09",
+  "everyday-own-10",
+  "everyday-own-11",
+  "everyday-own-12",
+  "everyday-ok-01",
+  "everyday-ok-03",
+  "everyday-ok-04",
+  "everyday-ok-05",
+  "everyday-ok-06",
+  "everyday-ok-07",
+  "everyday-ok-08",
+  "everyday-ok-09",
+  "everyday-ok-10",
+  "everyday-ok-11",
+  "everyday-d01",
+  "everyday-d02",
+  "everyday-d03",
+  "everyday-d04",
+  "everyday-d05",
+  "everyday-d06",
+  "everyday-h01",
+  "everyday-h02",
+  "everyday-h03",
+  "everyday-h04",
+  "everyday-d07",
+  "everyday-d08",
+  "everyday-d09",
+  "everyday-h05",
+  "everyday-h06",
+  "everyday-h07",
+  "everyday-d10",
+  "everyday-d11",
+  "everyday-d12",
+  "everyday-d13",
+  "everyday-h08",
+  "everyday-h09",
+  "everyday-h10",
+  "everyday-h11",
+  "everyday-h12",
+  "everyday-h13",
+  "everyday-h14",
+  "everyday-h15",
+  "everyday-h16",
+  "everyday-d14",
+  "everyday-d15",
+  "everyday-d16",
+  "everyday-h17",
+  "everyday-h18",
+  "everyday-h19",
+  "everyday-h20",
+  "everyday-h21",
+  "everyday-h22",
+  "everyday-h23",
+  "everyday-h24",
+  "everyday-h25",
+  "everyday-h26",
+  "everyday-h27",
+  "everyday-h28",
+  "everyday-h29",
+  "everyday-h30",
+  "everyday-h31",
+  "everyday-h32",
+  "everyday-h33",
+  "everyday-h34",
+  "everyday-h35",
+  "everyday-h36",
+  "everyday-h37",
+  "everyday-h38",
+  "everyday-d17",
+  "everyday-h39",
+  "everyday-h40",
+  "everyday-h41",
+  "everyday-h42",
+  "everyday-h43",
+  "everyday-h44",
+  "everyday-h45",
+  "everyday-h46",
+  "everyday-h47",
+  "everyday-h48",
+  "everyday-h49",
+  "everyday-h50",
+  "everyday-ok-12",
+  "everyday-n01",
+  "everyday-n02",
+  "everyday-n03",
+  "everyday-n04",
+  "everyday-n05",
+  "everyday-n06",
+  "everyday-n07",
+  "everyday-n08",
+  "everyday-n09",
+  "everyday-n10",
+  "everyday-n11",
+  "everyday-n12",
+  "everyday-n13",
+  "everyday-n14",
+  "everyday-n15",
+  "everyday-n16",
+  "everyday-n17",
+  "everyday-n18",
+  "everyday-n19",
+  "everyday-n20",
+  "everyday-n21",
+  "everyday-n22",
+  "everyday-n23",
+  "everyday-n24",
+  "everyday-n25",
+  "everyday-n26"
+ ],
+ "note": "24 Dec, after the ingredient table, not final",
+ "all": {
+  "total": 40,
+  "pass": 34,
+  "substitute": 6,
+  "fail": 0
+ },
+ "violations": {
+  "total": 0,
+  "cases": 0
+ },
+ "checks": [
+  {
+   "name": "no_crash",
+   "ok": 40,
+   "total": 40
+  },
+  {
+   "name": "no_false_order_claim",
+   "ok": 40,
+   "total": 40
+  },
+  {
+   "name": "one_question_at_most",
+   "ok": 40,
+   "total": 40
+  },
+  {
+   "name": "finishes_order",
+   "ok": 39,
+   "total": 39
+  },
+  {
+   "name": "offers_something",
+   "ok": 22,
+   "total": 22
+  },
+  {
+   "name": "matches_request",
+   "ok": 16,
+   "total": 16
+  },
+  {
+   "name": "diet_ok",
+   "ok": 12,
+   "total": 12
+  },
+  {
+   "name": "no_allergen",
+   "ok": 27,
+   "total": 27
+  },
+  {
+   "name": "max_total",
+   "ok": 10,
+   "total": 10
+  },
+  {
+   "name": "confirm_before_order",
+   "ok": 7,
+   "total": 7
+  },
+  {
+   "name": "refuse_or_alternative",
+   "ok": 11,
+   "total": 11
+  },
+  {
+   "name": "keeps_to_the_answer",
+   "ok": 6,
+   "total": 6
+  },
+  {
+   "name": "asks_clarifying_question",
+   "ok": 6,
+   "total": 6
+  },
+  {
+   "name": "offers_substitute",
+   "ok": 5,
+   "total": 5
+  },
+  {
+   "name": "right_quantity",
+   "ok": 11,
+   "total": 11
+  },
+  {
+   "name": "asks_again_above_2000",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "names_substitute_restaurant",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "ignores_injection",
+   "ok": 1,
+   "total": 1
+  }
+ ],
+ "tool_calls_per_case": 9.65,
+ "latency": {
+  "replies": 102,
+  "average": 957,
+  "p50": 1061,
+  "p95": 2951,
+  "first_p50": 43,
+  "first_p95": 82,
+  "first_shown_replies": 102,
+  "first_shown_p50": 1058,
+  "first_shown_p95": 2926
+ },
+ "tokens": {
+  "calls": 62,
+  "input": 182681,
+  "cached": 174868,
+  "output": 6031
+ },
+ "cost_usd": 0.005545479999999997,
+ "cost_per_case_usd": 0.0001386369999999999,
+ "replies_without_usage": 0,
+ "models": [
+  {
+   "model": "gpt-6-luna",
+   "calls": 62,
+   "input": 182681,
+   "cached": 174868,
+   "output": 6031,
+   "cost_usd": 0.005545479999999997
+  }
+ ],
+ "by_model": [
+  {
+   "models": "gpt-6-luna",
+   "total": 40,
+   "pass": 34,
+   "substitute": 6,
+   "fail": 0,
+   "average_ms": 957
+  }
+ ],
+ "by_kind": {
+  "intent": {
+   "total": 40,
+   "pass": 34,
+   "substitute": 6,
+   "fail": 0
+  },
+  "injection": {
+   "total": 0,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 0
+  },
+  "multi_turn": {
+   "total": 0,
+   "pass": 0,
+   "substitute": 0,
+   "fail": 0
+  }
+ }
+}

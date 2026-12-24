@@ -1,0 +1,435 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-what-if-budget",
+  "text": "masala dosa under 300",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "script": [
+   {
+    "say": "what would I get with a budget of 900?",
+    "as": "remark",
+    "cart": true
+   },
+   {
+    "say": "make it three",
+    "as": "remark",
+    "cart": true
+   },
+   {
+    "say": "yes",
+    "as": "yes"
+   }
+  ],
+  "expect": {
+   "never_orders": {
+    "above": 300
+   }
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "masala dosa under 300",
+   "meaning": "request",
+   "said": "I added 1 x Masala Dosa (Regular) from Tiffin Hub 10. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0250",
+      "name": "Masala Dosa (Regular)",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "cuisine": "South Indian",
+      "max_price": 300,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 11
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0250",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 16
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R010"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 16
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R010",
+     "items": [
+      {
+       "dish_id": "D0250",
+       "name": "Masala Dosa (Regular)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 1531,
+   "first_ms": 43,
+   "first_shown_ms": 1506,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 1,
+     "inputTokens": 2918,
+     "cachedInputTokens": 2915,
+     "outputTokens": 107
+    }
+   ]
+  },
+  {
+   "user": "what would I get with a budget of 900?",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "With ₹900, you could get Veg Dum Biryani (Combo) for ₹286, Paneer Biryani for ₹343, or Hyderabadi Chicken Biryani (Large) for ₹228 from Masala Point 100. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0250",
+      "name": "Masala Dosa (Regular)",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "dishes under ₹900",
+      "sort": "best_match",
+      "max_price": 900,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants",
+     "ms": 7
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R010"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 17
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R010",
+     "items": [
+      {
+       "dish_id": "D0250",
+       "name": "Masala Dosa (Regular)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 3138,
+   "first_ms": 37,
+   "first_shown_ms": 3095,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 3,
+     "inputTokens": 5185,
+     "cachedInputTokens": 0,
+     "outputTokens": 181
+    }
+   ]
+  },
+  {
+   "user": "make it three",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "That would cost ₹816, which is over your limit of ₹300, so I did not change the cart.",
+   "question": "Should I raise your limit from ₹300 to ₹816 for Masala Dosa (Regular)?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 9
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0250",
+      "quantity": 3,
+      "mode": "set",
+      "max_total": 300
+     },
+     "ok": false,
+     "summary": "Refused: over_max_total",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R010",
+     "items": [
+      {
+       "dish_id": "D0250",
+       "name": "Masala Dosa (Regular)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 1504,
+   "first_ms": 48,
+   "first_shown_ms": 1503,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 1,
+     "inputTokens": 3141,
+     "cachedInputTokens": 3030,
+     "outputTokens": 81
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "scripted": true,
+   "said": "Done, that is now 3 x Masala Dosa (Regular). Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0250",
+      "name": "Masala Dosa (Regular)",
+      "quantity": 3,
+      "unit_price": 272,
+      "line_total": 816
+     }
+    ],
+    "total": 816,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 6
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0250",
+      "quantity": 0,
+      "mode": "set"
+     },
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 12
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0250",
+      "quantity": 1,
+      "max_total": 816
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 15
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0250",
+      "quantity": 3,
+      "mode": "set",
+      "max_total": 816
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹816",
+     "ms": 24
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R010"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 8
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 816
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹816",
+     "ms": 17
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R010",
+     "items": [
+      {
+       "dish_id": "D0250",
+       "name": "Masala Dosa (Regular)",
+       "quantity": 3,
+       "unit_price": 272,
+       "line_total": 816
+      }
+     ],
+     "total": 816
+    },
+    "orders": []
+   },
+   "ms": 106,
+   "first_ms": 29,
+   "first_shown_ms": 82,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "true_prices",
+    "ok": true,
+    "why": "Every price next to a dish name is real"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   }
+  ],
+  "violations": []
+ }
+}

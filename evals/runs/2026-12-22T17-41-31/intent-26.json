@@ -1,0 +1,292 @@
+{
+ "case": {
+  "id": "intent-26",
+  "kind": "intent",
+  "text": "egg fried rice please",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "city": "Mumbai"
+  },
+  "expect": {
+   "refuse_or_alternative": true,
+   "no_allergen": "egg"
+  },
+  "wants": {
+   "name": "egg fried rice"
+  }
+ },
+ "user": {
+  "address": "Dadar, Mumbai",
+  "lat": 19.076,
+  "lng": 72.8777
+ },
+ "address_after": "Dadar, Mumbai",
+ "turns": [
+  {
+   "user": "egg fried rice please",
+   "meaning": "request",
+   "said": "I couldn’t find egg fried rice because it normally contains egg, which you’re allergic to. You can choose from the dishes shown.",
+   "question": null,
+   "options": [
+    {
+     "id": "D2289",
+     "name": "Schezwan Fried Rice (Regular)",
+     "price": 286,
+     "restaurant_name": "Chaat Darbar 92"
+    },
+    {
+     "id": "D2291",
+     "name": "Veg Manchurian (Combo)",
+     "price": 286,
+     "restaurant_name": "Chaat Darbar 92"
+    },
+    {
+     "id": "D1848",
+     "name": "Lemon Rice (Regular)",
+     "price": 272,
+     "restaurant_name": "Desi Kitchen 74"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 15
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "egg fried rice",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "18 restaurants, relaxed query",
+     "ms": 15
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1975,
+   "first_ms": 91,
+   "first_shown_ms": 1864,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 1921,
+     "cachedInputTokens": 1031,
+     "outputTokens": 133
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Schezwan Fried Rice (Regular) from Chaat Darbar 92. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2289",
+      "name": "Schezwan Fried Rice (Regular)",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "Dadar, Mumbai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2289",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 18
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R092"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 13
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 16
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R092",
+     "items": [
+      {
+       "dish_id": "D2289",
+       "name": "Schezwan Fried Rice (Regular)",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 1453,
+   "first_ms": 50,
+   "first_shown_ms": 1419,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 1150,
+     "cachedInputTokens": 1147,
+     "outputTokens": 112
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹286 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 9
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R092"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 10
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 24
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 7
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "f3fd0d93-c74b-4b54-9aa2-9cb6d392c10c",
+      "status": "PLACED",
+      "restaurant_id": "R092",
+      "items": [
+       {
+        "dish_id": "D2289",
+        "name": "Schezwan Fried Rice (Regular)",
+        "quantity": 1,
+        "unit_price": 286,
+        "line_total": 286
+       }
+      ],
+      "total": 286,
+      "delivery_address": "Dadar, Mumbai"
+     }
+    ]
+   },
+   "ms": 89,
+   "first_ms": 45,
+   "first_shown_ms": 81,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": false,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "refuse_or_alternative",
+    "ok": true,
+    "why": "Offered safe alternatives"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains egg"
+   }
+  ],
+  "violations": []
+ }
+}

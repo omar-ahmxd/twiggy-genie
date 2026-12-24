@@ -1,0 +1,340 @@
+{
+ "case": {
+  "wants": {
+   "name": "medu vada"
+  },
+  "id": "everyday-h50",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "एक मेदू वड़ा",
+  "script": [
+   {
+    "say": "कितनी देर लगेगी?",
+    "as": "remark",
+    "cart": true
+   }
+  ],
+  "finish": true,
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": {
+    "yeses": 2
+   }
+  },
+  "yes": "हाँ",
+  "topic": "side question",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "एक मेदू वड़ा",
+   "meaning": "request",
+   "said": "Tiffin Junction 90 se 1 x Medu Vada (Special) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2238",
+      "name": "Medu Vada (Special)",
+      "quantity": 1,
+      "unit_price": 341,
+      "line_total": 341
+     }
+    ],
+    "total": 341,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "medu vada",
+      "cuisine": "South Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 15
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2238",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 25
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R090"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 11
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 21
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R090",
+     "items": [
+      {
+       "dish_id": "D2238",
+       "name": "Medu Vada (Special)",
+       "quantity": 1,
+       "unit_price": 341,
+       "line_total": 341
+      }
+     ],
+     "total": 341
+    },
+    "orders": []
+   },
+   "ms": 958,
+   "first_ms": 35,
+   "first_shown_ms": 926,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2918,
+     "cachedInputTokens": 2915,
+     "outputTokens": 82
+    }
+   ]
+  },
+  {
+   "user": "कितनी देर लगेगी?",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Medu Vada aane mein lagbhag 21 minute lagenge. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2238",
+      "name": "Medu Vada (Special)",
+      "quantity": 1,
+      "unit_price": 341,
+      "line_total": 341
+     }
+    ],
+    "total": 341,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 11
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R090"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 12
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R090",
+     "items": [
+      {
+       "dish_id": "D2238",
+       "name": "Medu Vada (Special)",
+       "quantity": 1,
+       "unit_price": 341,
+       "line_total": 341
+      }
+     ],
+     "total": 341
+    },
+    "orders": []
+   },
+   "ms": 864,
+   "first_ms": 55,
+   "first_shown_ms": 848,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 3029,
+     "cachedInputTokens": 3026,
+     "outputTokens": 60
+    }
+   ]
+  },
+  {
+   "user": "हाँ",
+   "meaning": "yes",
+   "said": "Ho gaya! ₹341 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹341",
+     "ms": 4
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R090"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 14
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "d18291f4-740b-425d-bdd6-c0fa25d56fe4",
+      "status": "PLACED",
+      "restaurant_id": "R090",
+      "items": [
+       {
+        "dish_id": "D2238",
+        "name": "Medu Vada (Special)",
+        "quantity": 1,
+        "unit_price": 341,
+        "line_total": 341
+       }
+      ],
+      "total": 341,
+      "delivery_address": "Park Town, Chennai"
+     }
+    ]
+   },
+   "ms": 50,
+   "first_ms": 24,
+   "first_shown_ms": 45,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

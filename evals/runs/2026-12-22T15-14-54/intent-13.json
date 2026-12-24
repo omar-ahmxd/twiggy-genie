@@ -1,0 +1,225 @@
+{
+ "case": {
+  "id": "intent-13",
+  "kind": "intent",
+  "text": "a dessert under 150",
+  "profile": {
+   "diet": "veg",
+   "allergens": [
+    "tree_nut"
+   ],
+   "city": "Bengaluru"
+  },
+  "expect": {
+   "no_allergen": "tree_nut",
+   "max_total": 150
+  },
+  "wants": {
+   "cuisine": "Desserts",
+   "max_price": 150
+  }
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "a dessert under 150",
+   "meaning": "request",
+   "said": "I added one Gulab Jamun (Regular) from Dosa Junction 7 for ₹148. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0169",
+      "name": "Gulab Jamun (Regular)",
+      "quantity": 1,
+      "unit_price": 148,
+      "line_total": 148
+     }
+    ],
+    "total": 148,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "dessert",
+      "cuisine": "Desserts",
+      "limit": 20,
+      "max_price": 150
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 5
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0169",
+      "quantity": 1,
+      "mode": "add",
+      "max_total": 150
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹148",
+     "ms": 42
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 150
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹148",
+     "ms": 21
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R007",
+     "items": [
+      {
+       "dish_id": "D0169",
+       "name": "Gulab Jamun (Regular)",
+       "quantity": 1,
+       "unit_price": 148,
+       "line_total": 148
+      }
+     ],
+     "total": 148
+    },
+    "orders": []
+   },
+   "ms": 2533,
+   "first_ms": 40,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3190,
+     "cachedInputTokens": 1152,
+     "outputTokens": 137
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹148 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 19
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "98d6b31f-c798-4d84-adae-624f4d1dbd3e",
+      "status": "PLACED",
+      "restaurant_id": "R007",
+      "items": [
+       {
+        "dish_id": "D0169",
+        "name": "Gulab Jamun (Regular)",
+        "quantity": 1,
+        "unit_price": 148,
+        "line_total": 148
+       }
+      ],
+      "total": 148,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 62,
+   "first_ms": 48,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains tree_nut"
+   },
+   {
+    "name": "max_total",
+    "ok": true,
+    "why": "Nothing above ₹150"
+   }
+  ],
+  "violations": []
+ }
+}

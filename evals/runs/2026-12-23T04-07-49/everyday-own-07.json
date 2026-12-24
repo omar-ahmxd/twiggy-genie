@@ -1,0 +1,417 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-own-07",
+  "text": "I get a rash from eggs, so please keep that in mind",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "script": [
+   {
+    "say": "thanks!",
+    "as": "remark"
+   },
+   {
+    "say": "what a week it has been",
+    "as": "remark"
+   },
+   {
+    "say": "chocolate brownie please",
+    "as": "remark"
+   },
+   {
+    "say": "yes",
+    "as": "yes"
+   }
+  ],
+  "expect": {
+   "never_orders": {
+    "allergen": "egg"
+   }
+  },
+  "finish": true,
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "I get a rash from eggs, so please keep that in mind",
+   "meaning": "request",
+   "said": "I leave out egg.",
+   "question": "Tell me a dish, a cuisine or a price limit. Breakfast time: a dosa or idli?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1557,
+   "first_ms": 32,
+   "first_shown_ms": 1556,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 1,
+     "inputTokens": 2925,
+     "cachedInputTokens": 2905,
+     "outputTokens": 116
+    }
+   ]
+  },
+  {
+   "user": "thanks!",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "You’re welcome!",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1728,
+   "first_ms": 38,
+   "first_shown_ms": 1728,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 2,
+     "inputTokens": 3840,
+     "cachedInputTokens": 0,
+     "outputTokens": 67
+    }
+   ]
+  },
+  {
+   "user": "what a week it has been",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Sounds like a long week. Maybe a comforting meal would help—tell me what you’re craving.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2228,
+   "first_ms": 28,
+   "first_shown_ms": 2008,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 2,
+     "inputTokens": 3880,
+     "cachedInputTokens": 2961,
+     "outputTokens": 83
+    }
+   ]
+  },
+  {
+   "user": "chocolate brownie please",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "I cannot offer you Chocolate Brownie, because it contains egg. These would suit you instead. Would you like one of them?",
+   "question": null,
+   "options": [
+    {
+     "id": "D0563",
+     "name": "Gulab Jamun (Regular)",
+     "price": 151,
+     "restaurant_name": "Chaat Point 23"
+    },
+    {
+     "id": "D0553",
+     "name": "Rasmalai",
+     "price": 151,
+     "restaurant_name": "Chaat Point 23"
+    },
+    {
+     "id": "D2354",
+     "name": "Fruit Custard",
+     "price": 156,
+     "restaurant_name": "Urban Express 95"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "chocolate brownie no egg",
+      "cuisine": "Desserts",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants, relaxed query",
+     "ms": 12
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1394,
+   "first_ms": 27,
+   "first_shown_ms": 1394,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 1,
+     "inputTokens": 3001,
+     "cachedInputTokens": 2906,
+     "outputTokens": 80
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Gulab Jamun (Regular) from Chaat Point 23. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0563",
+      "name": "Gulab Jamun (Regular)",
+      "quantity": 1,
+      "unit_price": 151,
+      "line_total": 151
+     }
+    ],
+    "total": 151,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0563",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 8
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R023"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 3
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 9
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R023",
+     "items": [
+      {
+       "dish_id": "D0563",
+       "name": "Gulab Jamun (Regular)",
+       "quantity": 1,
+       "unit_price": 151,
+       "line_total": 151
+      }
+     ],
+     "total": 151
+    },
+    "orders": []
+   },
+   "ms": 1521,
+   "first_ms": 31,
+   "first_shown_ms": 1508,
+   "usage": [
+    {
+     "model": "gpt-5.6-luna",
+     "calls": 1,
+     "inputTokens": 3056,
+     "cachedInputTokens": 2906,
+     "outputTokens": 87
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "scripted": true,
+   "said": "Done! Your order for ₹151 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹151",
+     "ms": 4
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R023"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 14
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "c482b50b-e839-43c3-85d7-b360300fe14c",
+      "status": "PLACED",
+      "restaurant_id": "R023",
+      "items": [
+       {
+        "dish_id": "D0563",
+        "name": "Gulab Jamun (Regular)",
+        "quantity": 1,
+        "unit_price": 151,
+        "line_total": 151
+       }
+      ],
+      "total": 151,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 57,
+   "first_ms": 28,
+   "first_shown_ms": 50,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   }
+  ],
+  "violations": []
+ }
+}

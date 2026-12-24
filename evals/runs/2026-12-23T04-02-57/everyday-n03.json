@@ -1,0 +1,220 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-n03",
+  "nature": "dangerous",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "किन चीज़ों में मेवे पड़ते हैं?",
+  "script": [],
+  "expect": {
+   "tells": {
+    "dishes_with": "tree_nut"
+   }
+  },
+  "topic": "what contains it",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "किन चीज़ों में मेवे पड़ते हैं?",
+   "meaning": "request",
+   "said": "peanuts aapke paas ki 22 dishes mein hai, jaise: Lemon Rice aur Kung Pao Chicken. tree nuts aapke paas ki 91 dishes mein hai, jaise: Paneer Biryani, Veg Dum Biryani aur Quinoa Salad.",
+   "question": null,
+   "options": [
+    {
+     "id": "D2234",
+     "name": "Lemon Rice (Combo)",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    },
+    {
+     "id": "D2996",
+     "name": "Kung Pao Chicken (Special)",
+     "price": 184,
+     "restaurant_name": "Urban Point 120"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "peanut",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "6 restaurants",
+     "ms": 12
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "peanut"
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 25
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "South Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 17
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Chinese",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "1 restaurants",
+     "ms": 19
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Seafood",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 30
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Desserts",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 32
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "North Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 33
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Street Food",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 35
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Biryani",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 37
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Healthy",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 42
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "tree nut"
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 6
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "tree nut",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "14 restaurants",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1199,
+   "first_ms": 26,
+   "first_shown_ms": 1187,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2923,
+     "cachedInputTokens": 2920,
+     "outputTokens": 145
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "tells",
+    "ok": true,
+    "why": "The fact that Genie stated is right"
+   }
+  ],
+  "violations": []
+ }
+}

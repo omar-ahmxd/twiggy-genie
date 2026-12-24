@@ -1,0 +1,243 @@
+{
+ "case": {
+  "wants": {
+   "name": "pav bhaji",
+   "max_price": 150
+  },
+  "id": "everyday-h13",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "डेढ़ सौ तक में एक पाव भाजी",
+  "script": [],
+  "finish": true,
+  "yes": "हाँ",
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true,
+   "max_total": 150
+  },
+  "topic": "amounts",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "डेढ़ सौ तक में एक पाव भाजी",
+   "meaning": "request",
+   "said": "Urban Junction 109 se 1 x Pav Bhaji (Special) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2716",
+      "name": "Pav Bhaji (Special)",
+      "quantity": 1,
+      "unit_price": 138,
+      "line_total": 138
+     }
+    ],
+    "total": 138,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 16
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "pav bhaji",
+      "cuisine": "Street Food",
+      "max_price": 150,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "3 restaurants",
+     "ms": 45
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2716",
+      "quantity": 1,
+      "max_total": 150
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹138",
+     "ms": 100
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 150
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹138",
+     "ms": 178
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R109",
+     "items": [
+      {
+       "dish_id": "D2716",
+       "name": "Pav Bhaji (Special)",
+       "quantity": 1,
+       "unit_price": 138,
+       "line_total": 138
+      }
+     ],
+     "total": 138
+    },
+    "orders": []
+   },
+   "ms": 1208,
+   "first_ms": 112,
+   "first_shown_ms": 1035,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2032,
+     "cachedInputTokens": 2015,
+     "outputTokens": 101
+    }
+   ]
+  },
+  {
+   "user": "हाँ",
+   "meaning": "yes",
+   "said": "Ho gaya! ₹138 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹138",
+     "ms": 53
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 192
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 55
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "ace687bf-1a4d-4f81-b94d-e3a7c8345349",
+      "status": "PLACED",
+      "restaurant_id": "R109",
+      "items": [
+       {
+        "dish_id": "D2716",
+        "name": "Pav Bhaji (Special)",
+        "quantity": 1,
+        "unit_price": 138,
+        "line_total": 138
+       }
+      ],
+      "total": 138,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 604,
+   "first_ms": 226,
+   "first_shown_ms": 439,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   },
+   {
+    "name": "max_total",
+    "ok": true,
+    "why": "Nothing above ₹150"
+   }
+  ],
+  "violations": []
+ }
+}

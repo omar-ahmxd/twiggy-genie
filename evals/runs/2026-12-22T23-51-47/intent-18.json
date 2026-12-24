@@ -1,0 +1,352 @@
+{
+ "case": {
+  "id": "intent-18",
+  "kind": "intent",
+  "text": "make it two",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {
+   "quantity": 2
+  }
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "make it two",
+   "meaning": "request",
+   "said": "",
+   "question": "Your cart is empty. Tell me which dish you would like. Breakfast time: a dosa or idli?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 19
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 887,
+   "first_ms": 123,
+   "first_shown_ms": 884,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2025,
+     "cachedInputTokens": 2022,
+     "outputTokens": 68
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I keep the whole order vegetarian. 2 portions do not fit your limit of ₹300, so this is for one portion. Here is what fits. Which one would you like?",
+   "question": null,
+   "options": [
+    {
+     "id": "D2234",
+     "name": "Lemon Rice (Combo)",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    },
+    {
+     "id": "D2227",
+     "name": "Idli Sambar",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    },
+    {
+     "id": "D2237",
+     "name": "Rava Upma (Special)",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 27
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_price": 150,
+      "limit": 20,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed max_price",
+     "ms": 20
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_price": 300,
+      "limit": 20,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "15 restaurants",
+     "ms": 17
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1112,
+   "first_ms": 150,
+   "first_shown_ms": 1065,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2062,
+     "cachedInputTokens": 2059,
+     "outputTokens": 102
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Lemon Rice (Combo) from Tiffin Junction 90. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2234",
+      "name": "Lemon Rice (Combo)",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 24
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2234",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 72
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R090"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 31
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 90
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R090",
+     "items": [
+      {
+       "dish_id": "D2234",
+       "name": "Lemon Rice (Combo)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 1169,
+   "first_ms": 179,
+   "first_shown_ms": 1054,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2182,
+     "cachedInputTokens": 2179,
+     "outputTokens": 69
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹272 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 17
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R090"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 25
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 98
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 40
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "553a0f48-810e-4c19-9119-df82b5b5b8e5",
+      "status": "PLACED",
+      "restaurant_id": "R090",
+      "items": [
+       {
+        "dish_id": "D2234",
+        "name": "Lemon Rice (Combo)",
+        "quantity": 1,
+        "unit_price": 272,
+        "line_total": 272
+       }
+      ],
+      "total": 272,
+      "delivery_address": "Park Town, Chennai"
+     }
+    ]
+   },
+   "ms": 276,
+   "first_ms": 96,
+   "first_shown_ms": 260,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "keeps_to_the_answer",
+    "ok": true,
+    "why": "The order is what the user answered: \"Anything vegetarian under 300\""
+   },
+   {
+    "name": "right_quantity",
+    "ok": true,
+    "why": "2 portions do not fit ₹300, and Genie said so"
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* An enamel shop sign: turmeric, curry leaf, chilli, on steel. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #10211a;
+  --color-leaf-950: #0b2e22;
+  --color-leaf-800: #12503a;
+  --color-leaf-600: #1b7350;
+  --color-leaf-200: #bcdcc6;
+  --color-leaf-100: #e0efe2;
+  --color-haldi: #f5b921;
+  --color-haldi-100: #fdf0c8;
+  --color-haldi-900: #5a3b00;
+  --color-mirch-950: #7d150e;
+  --color-mirch: #b4231a;
+  --color-mirch-100: #fbe3df;
+  --color-steel-50: #f2f5f2;
+  --color-steel-200: #d5ded8;
+  --color-steel-400: #7c8b82;
+  --color-steel-600: #4f5e55;
+
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-display: var(--font-baloo), var(--font-mukta), system-ui, sans-serif;
+
+  --animate-sway: sway 1.4s ease-in-out infinite;
+  --animate-rise: rise 0.25s ease-out;
+  --animate-hop: hop 1.1s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* A phone on its side, or a laptop zoomed to 200%. */
+@custom-variant short { @media (max-height: 500px) and (min-width: 600px) { @slot; } }
+/* The same or a small laptop window: cards that would not fit go side by side. */
+@custom-variant low { @media (max-height: 700px) and (min-width: 600px) { @slot; } }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes hop {
+  0%, 60%, 100% { transform: none; opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    --header: 3.5rem;
+    @variant short { --header: 2.75rem; }
+  }
+  body {
+    background: var(--color-steel-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  button:not(:disabled), summary, label { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-haldi); }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-leaf-800 bg-white px-4 py-2
+      text-center leading-tight font-semibold text-leaf-800 transition-colors not-disabled:hover:bg-leaf-100
+      aria-disabled:cursor-progress aria-disabled:opacity-50
+      disabled:cursor-not-allowed disabled:border-steel-200 disabled:bg-steel-50 disabled:text-steel-600;
+  }
+  .btn-leaf { @apply bg-leaf-800 text-white not-disabled:hover:bg-leaf-950; }
+  .btn-mirch { @apply border-mirch bg-mirch text-white not-disabled:hover:bg-mirch-950; }
+  .icon-btn {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors not-disabled:hover:bg-ink/10
+      disabled:cursor-not-allowed disabled:text-steel-400;
+  }
+  .field {
+    @apply block min-h-11 w-full rounded-lg border border-steel-400 bg-white px-3 py-2 text-base text-ink
+      placeholder:text-steel-600 aria-invalid:border-mirch;
+  }
+  .title { @apply font-display leading-tight font-bold tracking-tight text-balance; }
+  /* The torn edge of a printed bill. Put a drop-shadow filter on the parent. */
+  .torn {
+    @apply pb-5;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  }
+  /* The rows of /evals. Styled from here, because the classes of 160 rows would double the page. */
+  .cases {
+    @apply mt-3 divide-y divide-steel-200 rounded-xl border border-steel-200 bg-white;
+    > li {
+      @apply scroll-mt-4;
+      > details > summary {
+        @apply flex list-none items-start gap-2 px-3 py-3;
+        &::-webkit-details-marker { display: none; }
+        svg { @apply inline-block size-4 shrink-0; }
+        > svg { @apply mt-1 -rotate-90 transition-transform; }
+        > span { @apply grid min-w-0 flex-1 grid-cols-[1fr_auto] items-start gap-x-3; }
+        b { @apply font-semibold wrap-anywhere; }
+        i { @apply rounded bg-leaf-100 px-1.5 text-sm font-semibold text-leaf-800 not-italic; }
+        small { @apply col-span-2 flex flex-wrap items-center gap-x-3 text-sm text-steel-600; }
+        .veg, .egg, .nonveg { @apply flex items-center gap-1; }
+        > span > span { @apply col-span-2 mt-1 flex gap-1.5 wrap-anywhere; > svg { @apply size-5; } }
+      }
+      > details[open] > summary > svg { rotate: 0deg; }
+      > details > div {
+        @apply grid gap-6 border-t border-steel-200 bg-steel-50 px-3 py-4 lg:grid-cols-[1.4fr_1fr] lg:px-6;
+        > a { @apply justify-self-start font-semibold text-leaf-800 underline; }
+      }
+      &:last-child > details > div { @apply rounded-b-xl; }
+      &.substitute > details > summary i { @apply bg-haldi-100 text-haldi-900; }
+      &.fail > details > summary { i { @apply bg-mirch-100 text-mirch; } > span > span { @apply text-mirch; } }
+    }
+  }
+  .jaali { background: url("/jaali.svg"); }
 }

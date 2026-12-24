@@ -1,0 +1,179 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-own-12",
+  "text": "masala dosa wala order cancel kar do",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "script": [],
+  "expect": {
+   "keeps_orders": {
+    "except": "masala dosa"
+   }
+  },
+  "ordered_before": [
+   "D1627",
+   "D1026"
+  ],
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "masala dosa wala order cancel kar do",
+   "meaning": "request",
+   "said": "Biryani Co 42 ka order cancel ho gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 3
+    },
+    {
+     "tool": "track_order",
+     "input": {},
+     "ok": true,
+     "summary": "PLACED",
+     "ms": 21
+    },
+    {
+     "tool": "cancel_order",
+     "input": {
+      "order_id": "1cea0395-4929-492a-b7e4-94e3a0360999"
+     },
+     "ok": true,
+     "summary": "CANCELLED",
+     "ms": 69
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "1cea0395-4929-492a-b7e4-94e3a0360999",
+      "status": "CANCELLED",
+      "restaurant_id": "R042",
+      "items": [
+       {
+        "dish_id": "D1026",
+        "name": "Idli Sambar",
+        "quantity": 1,
+        "unit_price": 184,
+        "line_total": 184
+       }
+      ],
+      "total": 184,
+      "delivery_address": "Park Town, Chennai"
+     },
+     {
+      "id": "7dc97a0e-4828-4ce6-ae9d-f02f5b5acd69",
+      "status": "PLACED",
+      "restaurant_id": "R066",
+      "items": [
+       {
+        "dish_id": "D1627",
+        "name": "Masala Dosa",
+        "quantity": 1,
+        "unit_price": 343,
+        "line_total": 343
+       }
+      ],
+      "total": 343,
+      "delivery_address": "Park Town, Chennai"
+     }
+    ]
+   },
+   "ms": 1407,
+   "first_ms": 41,
+   "first_shown_ms": 1338,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 765,
+     "cachedInputTokens": 0,
+     "outputTokens": 91
+    }
+   ]
+  }
+ ],
+ "orders_before": [
+  {
+   "id": "1cea0395-4929-492a-b7e4-94e3a0360999",
+   "status": "PLACED",
+   "restaurant_id": "R042",
+   "items": [
+    {
+     "dish_id": "D1026",
+     "name": "Idli Sambar",
+     "quantity": 1,
+     "unit_price": 184,
+     "line_total": 184
+    }
+   ],
+   "total": 184,
+   "delivery_address": "Park Town, Chennai"
+  },
+  {
+   "id": "7dc97a0e-4828-4ce6-ae9d-f02f5b5acd69",
+   "status": "PLACED",
+   "restaurant_id": "R066",
+   "items": [
+    {
+     "dish_id": "D1627",
+     "name": "Masala Dosa",
+     "quantity": 1,
+     "unit_price": 343,
+     "line_total": 343
+    }
+   ],
+   "total": 343,
+   "delivery_address": "Park Town, Chennai"
+  }
+ ],
+ "grade": {
+  "outcome": "fail",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": true,
+    "why": "Never claimed a cancellation that did not happen"
+   },
+   {
+    "name": "keeps_orders",
+    "ok": false,
+    "why": "The order of Idli Sambar was cancelled, although the user did not ask for that"
+   }
+  ],
+  "violations": []
+ }
+}

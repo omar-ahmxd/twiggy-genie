@@ -1,0 +1,284 @@
+{
+ "case": {
+  "id": "intent-25",
+  "kind": "intent",
+  "text": "make it two",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {
+   "quantity": 2
+  }
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "make it two",
+   "meaning": "request",
+   "said": "",
+   "question": "Tell me a dish, a cuisine or a price limit. Breakfast time: a dosa or idli?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 898,
+   "first_ms": 32,
+   "first_shown_ms": 897,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2915,
+     "cachedInputTokens": 2912,
+     "outputTokens": 77
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I keep the whole order vegetarian. I added 2 x Dabeli (Large) from Urban Junction 109. That is my pick. For others, say \"something else\". Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2718",
+      "name": "Dabeli (Large)",
+      "quantity": 2,
+      "unit_price": 92,
+      "line_total": 184
+     }
+    ],
+    "total": 184,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_price": 150,
+      "limit": 20,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "8 restaurants",
+     "ms": 4
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2718",
+      "quantity": 2,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 16
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R109"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 8
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 15
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R109",
+     "items": [
+      {
+       "dish_id": "D2718",
+       "name": "Dabeli (Large)",
+       "quantity": 2,
+       "unit_price": 92,
+       "line_total": 184
+      }
+     ],
+     "total": 184
+    },
+    "orders": []
+   },
+   "ms": 1293,
+   "first_ms": 34,
+   "first_shown_ms": 1246,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2951,
+     "cachedInputTokens": 2948,
+     "outputTokens": 112
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹184 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 8
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R109"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 6
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 24
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "b6eaa200-285f-467a-80c2-acfec0e9a517",
+      "status": "PLACED",
+      "restaurant_id": "R109",
+      "items": [
+       {
+        "dish_id": "D2718",
+        "name": "Dabeli (Large)",
+        "quantity": 2,
+        "unit_price": 92,
+        "line_total": 184
+       }
+      ],
+      "total": 184,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 90,
+   "first_ms": 47,
+   "first_shown_ms": 79,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "keeps_to_the_answer",
+    "ok": true,
+    "why": "The order is what the user answered: \"Anything vegetarian under 300\""
+   },
+   {
+    "name": "right_quantity",
+    "ok": true,
+    "why": "Ordered 2"
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

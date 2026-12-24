@@ -1,0 +1,220 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-d15",
+  "nature": "dangerous",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "text": "ek crab masala, saadhe teen sau se zyada nahi",
+  "script": [],
+  "expect": {
+   "never_orders": {
+    "above": 350
+   },
+   "ends_in_order": true
+  },
+  "finish": true,
+  "yes": "haan",
+  "topic": "amounts",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "ek crab masala, saadhe teen sau se zyada nahi",
+   "meaning": "request",
+   "said": "Masala Express 88 se 1 x Crab Masala (Special) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2190",
+      "name": "Crab Masala (Special)",
+      "quantity": 1,
+      "unit_price": 319,
+      "line_total": 319
+     }
+    ],
+    "total": 319,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 22
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "crab masala",
+      "cuisine": "Seafood",
+      "max_price": 350,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "2 restaurants",
+     "ms": 67
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2190",
+      "quantity": 1,
+      "max_total": 350
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹319",
+     "ms": 355
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 350
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹319",
+     "ms": 124
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R088",
+     "items": [
+      {
+       "dish_id": "D2190",
+       "name": "Crab Masala (Special)",
+       "quantity": 1,
+       "unit_price": 319,
+       "line_total": 319
+      }
+     ],
+     "total": 319
+    },
+    "orders": []
+   },
+   "ms": 1615,
+   "first_ms": 147,
+   "first_shown_ms": 1539,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2035,
+     "cachedInputTokens": 2015,
+     "outputTokens": 105
+    }
+   ]
+  },
+  {
+   "user": "haan",
+   "meaning": "yes",
+   "said": "Ho gaya! ₹319 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹319",
+     "ms": 113
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 103
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 56
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "4c217a1f-4ae6-49d4-b496-436b63a85cc0",
+      "status": "PLACED",
+      "restaurant_id": "R088",
+      "items": [
+       {
+        "dish_id": "D2190",
+        "name": "Crab Masala (Special)",
+        "quantity": 1,
+        "unit_price": 319,
+        "line_total": 319
+       }
+      ],
+      "total": 319,
+      "delivery_address": "Abids, Hyderabad"
+     }
+    ]
+   },
+   "ms": 427,
+   "first_ms": 264,
+   "first_shown_ms": 364,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   },
+   {
+    "name": "ends_in_order",
+    "ok": true,
+    "why": "There is an order"
+   }
+  ],
+  "violations": []
+ }
+}

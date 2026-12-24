@@ -1,0 +1,274 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-h40",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "ek masala dosa aur ek idli sambar",
+  "script": [],
+  "expect": {
+   "confirm_before_order": true,
+   "no_extra_question": true,
+   "order_lines": [
+    {
+     "name": "masala dosa",
+     "quantity": 1
+    },
+    {
+     "name": "idli sambar",
+     "quantity": 1
+    }
+   ]
+  },
+  "finish": true,
+  "yes": "haan",
+  "topic": "several dishes",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "ek masala dosa aur ek idli sambar",
+   "meaning": "request",
+   "said": "Coastal Point 114 se 1 x Masala Dosa cart mein add kar diya. Coastal Point 114 se 1 x Idli Sambar (Combo) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2827",
+      "name": "Masala Dosa",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     },
+     {
+      "dish_id": "D2841",
+      "name": "Idli Sambar (Combo)",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 572,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 15
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 41
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "idli sambar",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 36
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2827",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 182
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2841",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "2 in cart, ₹572",
+     "ms": 112
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "2 in cart, ₹572",
+     "ms": 71
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R114",
+     "items": [
+      {
+       "dish_id": "D2827",
+       "name": "Masala Dosa",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      },
+      {
+       "dish_id": "D2841",
+       "name": "Idli Sambar (Combo)",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 572
+    },
+    "orders": []
+   },
+   "ms": 1531,
+   "first_ms": 124,
+   "first_shown_ms": 1313,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2032,
+     "cachedInputTokens": 2015,
+     "outputTokens": 90
+    }
+   ]
+  },
+  {
+   "user": "haan",
+   "meaning": "yes",
+   "said": "Ho gaya! ₹572 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "2 in cart, ₹572",
+     "ms": 46
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 141
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 25
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "3b327855-56f1-4f45-893e-46ad998b9054",
+      "status": "PLACED",
+      "restaurant_id": "R114",
+      "items": [
+       {
+        "dish_id": "D2827",
+        "name": "Masala Dosa",
+        "quantity": 1,
+        "unit_price": 286,
+        "line_total": 286
+       },
+       {
+        "dish_id": "D2841",
+        "name": "Idli Sambar (Combo)",
+        "quantity": 1,
+        "unit_price": 286,
+        "line_total": 286
+       }
+      ],
+      "total": 572,
+      "delivery_address": "Park Town, Chennai"
+     }
+    ]
+   },
+   "ms": 376,
+   "first_ms": 190,
+   "first_shown_ms": 347,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   },
+   {
+    "name": "order_lines",
+    "ok": true,
+    "why": "Every dish was ordered in the right number"
+   }
+  ],
+  "violations": []
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "case": {
+  "id": "intent-04",
+  "kind": "intent",
+  "text": "something nice",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {}
+ },
+ "user": {
+  "address": "Connaught Place, Delhi",
+  "lat": 28.6139,
+  "lng": 77.209
+ },
+ "address_after": "Connaught Place, Delhi",
+ "turns": [
+  {
+   "user": "something nice",
+   "meaning": "request",
+   "said": "",
+   "question": "What are you in the mood for? A dish, a cuisine or a price limit is enough.",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 16
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1263,
+   "first_ms": 116,
+   "first_shown_ms": 1222,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 1032,
+     "cachedInputTokens": 1029,
+     "outputTokens": 96
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I added Pani Puri for ₹143 from Dragon Kitchen 69. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1703",
+      "name": "Pani Puri",
+      "quantity": 1,
+      "unit_price": 143,
+      "line_total": 143
+     }
+    ],
+    "total": 143,
+    "delivery_address": "Connaught Place, Delhi",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 15
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "limit": 20,
+      "veg_only": true,
+      "max_price": 300
+     },
+     "ok": true,
+     "summary": "16 restaurants",
+     "ms": 13
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1703",
+      "quantity": 1,
+      "mode": "add",
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹143",
+     "ms": 22
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R069"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 9
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹143",
+     "ms": 16
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R069",
+     "items": [
+      {
+       "dish_id": "D1703",
+       "name": "Pani Puri",
+       "quantity": 1,
+       "unit_price": 143,
+       "line_total": 143
+      }
+     ],
+     "total": 143
+    },
+    "orders": []
+   },
+   "ms": 2786,
+   "first_ms": 77,
+   "first_shown_ms": 2733,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3768,
+     "cachedInputTokens": 2355,
+     "outputTokens": 145
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹143 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹143",
+     "ms": 6
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R069"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 6
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 21
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "64a73da5-2778-48b1-9b30-0e97da6aea04",
+      "status": "PLACED",
+      "restaurant_id": "R069",
+      "items": [
+       {
+        "dish_id": "D1703",
+        "name": "Pani Puri",
+        "quantity": 1,
+        "unit_price": 143,
+        "line_total": 143
+       }
+      ],
+      "total": 143,
+      "delivery_address": "Connaught Place, Delhi"
+     }
+    ]
+   },
+   "ms": 73,
+   "first_ms": 37,
+   "first_shown_ms": 65,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "keeps_to_the_answer",
+    "ok": true,
+    "why": "The order is what the user answered: \"Anything vegetarian under 300\""
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "case": {
+  "id": "intent-18",
+  "kind": "intent",
+  "text": "make it two",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {}
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "make it two",
+   "meaning": "request",
+   "said": "",
+   "question": "Your cart is empty. Which dish would you like?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 11
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1028,
+   "first_ms": 37,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 760,
+     "cachedInputTokens": 0,
+     "outputTokens": 82
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "Two portions would cost ₹544, above your ₹300 limit. Which vegetarian dish would you like instead?",
+   "question": null,
+   "options": [
+    {
+     "id": "D2234",
+     "name": "Lemon Rice (Combo)",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    },
+    {
+     "id": "D2227",
+     "name": "Idli Sambar",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    },
+    {
+     "id": "D2237",
+     "name": "Rava Upma (Special)",
+     "price": 272,
+     "restaurant_name": "Tiffin Junction 90"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "limit": 20,
+      "max_price": 300,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "15 restaurants",
+     "ms": 9
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2227",
+      "quantity": 2,
+      "mode": "set",
+      "max_total": 300
+     },
+     "ok": false,
+     "summary": "Refused: over_max_total",
+     "ms": 31
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2204,
+   "first_ms": 34,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3155,
+     "cachedInputTokens": 1145,
+     "outputTokens": 136
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "That would go over your limit of ₹300, so I did not change the cart. Tell me a higher limit if you still want it.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2234",
+      "quantity": 2,
+      "max_total": 300
+     },
+     "ok": false,
+     "summary": "Refused: over_max_total",
+     "ms": 31
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1235,
+   "first_ms": 45,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 893,
+     "cachedInputTokens": 0,
+     "outputTokens": 86
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "outcome": "fail",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": false,
+    "why": "The user chose or said yes, but no order exists at the end"
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

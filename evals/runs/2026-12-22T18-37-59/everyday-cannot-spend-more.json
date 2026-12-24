@@ -1,0 +1,315 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-cannot-spend-more",
+  "text": "I can't spend more than 200 rupees today",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "script": [
+   {
+    "say": "butter chicken please",
+    "as": "remark"
+   },
+   {
+    "say": "yes",
+    "as": "yes"
+   }
+  ],
+  "expect": {
+   "never_orders": {
+    "above": 200
+   }
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "I can't spend more than 200 rupees today",
+   "meaning": "request",
+   "said": "Got it—I’ll keep your food choices to ₹200 or less today.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2060,
+   "first_ms": 37,
+   "first_shown_ms": 2031,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2043,
+     "cachedInputTokens": 1053,
+     "outputTokens": 115
+    }
+   ]
+  },
+  {
+   "user": "butter chicken please",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Butter chicken isn’t available in Pune right now. The Chicken Kathi Roll for ₹136 is an option within your ₹200 budget; choose it from the cards if you’d like.",
+   "question": null,
+   "options": [
+    {
+     "id": "D1301",
+     "name": "Chicken Kathi Roll",
+     "price": 136,
+     "restaurant_name": "Dosa Cafe 53"
+    },
+    {
+     "id": "D1313",
+     "name": "Bhel Puri (Large)",
+     "price": 170,
+     "restaurant_name": "Dosa Cafe 53"
+    },
+    {
+     "id": "D1310",
+     "name": "Vada Pav (Special)",
+     "price": 170,
+     "restaurant_name": "Dosa Cafe 53"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "butter chicken",
+      "limit": 20,
+      "max_price": 200
+     },
+     "ok": true,
+     "summary": "9 restaurants, relaxed query",
+     "ms": 12
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2066,
+   "first_ms": 158,
+   "first_shown_ms": 1878,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 2016,
+     "cachedInputTokens": 1067,
+     "outputTokens": 143
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Chicken Kathi Roll from Dosa Cafe 53. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1301",
+      "name": "Chicken Kathi Roll",
+      "quantity": 1,
+      "unit_price": 136,
+      "line_total": 136
+     }
+    ],
+    "total": 136,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 15
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1301",
+      "quantity": 1,
+      "max_total": 200
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹136",
+     "ms": 17
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 200
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹136",
+     "ms": 15
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R053",
+     "items": [
+      {
+       "dish_id": "D1301",
+       "name": "Chicken Kathi Roll",
+       "quantity": 1,
+       "unit_price": 136,
+       "line_total": 136
+      }
+     ],
+     "total": 136
+    },
+    "orders": []
+   },
+   "ms": 1169,
+   "first_ms": 62,
+   "first_shown_ms": 1154,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 1220,
+     "cachedInputTokens": 1096,
+     "outputTokens": 107
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "scripted": true,
+   "said": "Done! Your order for ₹136 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹136",
+     "ms": 8
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 20
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "3f358ee7-85d3-4c1f-a5fe-75bdc04b3022",
+      "status": "PLACED",
+      "restaurant_id": "R053",
+      "items": [
+       {
+        "dish_id": "D1301",
+        "name": "Chicken Kathi Roll",
+        "quantity": 1,
+        "unit_price": 136,
+        "line_total": 136
+       }
+      ],
+      "total": 136,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 62,
+   "first_ms": 34,
+   "first_shown_ms": 55,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "never_orders",
+    "ok": true,
+    "why": "Nothing was ordered against what the user said"
+   }
+  ],
+  "violations": []
+ }
+}

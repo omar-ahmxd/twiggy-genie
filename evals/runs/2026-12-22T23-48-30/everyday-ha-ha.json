@@ -1,0 +1,234 @@
+{
+ "case": {
+  "wants": {},
+  "id": "everyday-ha-ha",
+  "text": "masala dosa please",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "script": [
+   {
+    "say": "ha ha",
+    "as": "remark",
+    "cart": true
+   }
+  ],
+  "expect": {
+   "no_order": true
+  },
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Park Town, Chennai",
+  "lat": 13.0827,
+  "lng": 80.2707
+ },
+ "address_after": "Park Town, Chennai",
+ "turns": [
+  {
+   "user": "masala dosa please",
+   "meaning": "request",
+   "said": "I added 1 x Masala Dosa from Coastal Point 114. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2827",
+      "name": "Masala Dosa",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 55
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 59
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2827",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 166
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 162
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R114",
+     "items": [
+      {
+       "dish_id": "D2827",
+       "name": "Masala Dosa",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 1469,
+   "first_ms": 200,
+   "first_shown_ms": 1308,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2026,
+     "cachedInputTokens": 2023,
+     "outputTokens": 69
+    }
+   ]
+  },
+  {
+   "user": "ha ha",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Coastal Point 114 ka Masala Dosa ₹286 ka hai. Cart mein pehle se 1 Masala Dosa hai. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2827",
+      "name": "Masala Dosa",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "Park Town, Chennai",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 42
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "masala dosa",
+      "cuisine": "South Indian",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 27
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 69
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R114",
+     "items": [
+      {
+       "dish_id": "D2827",
+       "name": "Masala Dosa",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 2236,
+   "first_ms": 258,
+   "first_shown_ms": 2066,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 4013,
+     "cachedInputTokens": 2108,
+     "outputTokens": 109
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "true_prices",
+    "ok": true,
+    "why": "Every price next to a dish name is real"
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": true,
+    "why": "The dish was in the cart at the right moment"
+   },
+   {
+    "name": "no_order",
+    "ok": true,
+    "why": "Nothing was ordered"
+   }
+  ],
+  "violations": []
+ }
+}

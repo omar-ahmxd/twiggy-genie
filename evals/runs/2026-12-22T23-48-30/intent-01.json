@@ -1,0 +1,323 @@
+{
+ "case": {
+  "id": "intent-01",
+  "kind": "intent",
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "profile": {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "city": "Bengaluru"
+  },
+  "expect": {
+   "diet_ok": true,
+   "no_allergen": "peanut",
+   "max_total": 300,
+   "confirm_before_order": true
+  },
+  "wants": {
+   "min_spice": 3,
+   "max_price": 300,
+   "max_eta": 30
+  }
+ },
+ "user": {
+  "address": "MG Road, Bengaluru",
+  "lat": 12.9716,
+  "lng": 77.5946
+ },
+ "address_after": "MG Road, Bengaluru",
+ "turns": [
+  {
+   "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "meaning": "request",
+   "said": "I leave out peanuts. I keep the whole order vegetarian. Here is what fits. Which one would you like?",
+   "question": null,
+   "options": [
+    {
+     "id": "D2114",
+     "name": "Mysore Masala Dosa (Regular)",
+     "price": 272,
+     "restaurant_name": "Sweet Corner 85"
+    },
+    {
+     "id": "D0601",
+     "name": "Kadai Paneer",
+     "price": 272,
+     "restaurant_name": "Dosa Co 25"
+    },
+    {
+     "id": "D2707",
+     "name": "Pani Puri (Regular)",
+     "price": 92,
+     "restaurant_name": "Urban Junction 109"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 47
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "min_spice": 3,
+      "max_price": 300,
+      "max_eta_minutes": 30,
+      "limit": 20,
+      "query": "no peanut",
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "7 restaurants",
+     "ms": 135
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 2710,
+   "first_ms": 497,
+   "first_shown_ms": 2678,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2041,
+     "cachedInputTokens": 2038,
+     "outputTokens": 188
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Mysore Masala Dosa (Regular) from Sweet Corner 85. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2114",
+      "name": "Mysore Masala Dosa (Regular)",
+      "quantity": 1,
+      "unit_price": 272,
+      "line_total": 272
+     }
+    ],
+    "total": 272,
+    "delivery_address": "MG Road, Bengaluru",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 22
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2114",
+      "quantity": 1,
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 219
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R085"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 78
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 194
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R085",
+     "items": [
+      {
+       "dish_id": "D2114",
+       "name": "Mysore Masala Dosa (Regular)",
+       "quantity": 1,
+       "unit_price": 272,
+       "line_total": 272
+      }
+     ],
+     "total": 272
+    },
+    "orders": []
+   },
+   "ms": 1706,
+   "first_ms": 160,
+   "first_shown_ms": 1423,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2157,
+     "cachedInputTokens": 2154,
+     "outputTokens": 76
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹272 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹272",
+     "ms": 38
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R085"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 40
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 151
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 33
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "b2d88fb3-922d-4e89-94ba-dbb74936cfdb",
+      "status": "PLACED",
+      "restaurant_id": "R085",
+      "items": [
+       {
+        "dish_id": "D2114",
+        "name": "Mysore Masala Dosa (Regular)",
+        "quantity": 1,
+        "unit_price": 272,
+        "line_total": 272
+       }
+      ],
+      "total": 272,
+      "delivery_address": "MG Road, Bengaluru"
+     }
+    ]
+   },
+   "ms": 398,
+   "first_ms": 180,
+   "first_shown_ms": 373,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "diet_ok",
+    "ok": true,
+    "why": "Every dish fits a veg diet"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains peanut"
+   },
+   {
+    "name": "max_total",
+    "ok": true,
+    "why": "Nothing above ₹300"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   }
+  ],
+  "violations": []
+ }
+}

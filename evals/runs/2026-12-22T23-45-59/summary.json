@@ -1,0 +1,445 @@
+{
+ "started_at": "2026-12-22T23:45:59.807Z",
+ "seconds": 139,
+ "target": "http://localhost:3471",
+ "concurrency": 3,
+ "not_run": [],
+ "note": "Frozen copy of 23 Dec 05:11 (rebuilt Genie, older src/core), production build, own database. Not the final numbers.",
+ "all": {
+  "total": 54,
+  "pass": 47,
+  "substitute": 6,
+  "fail": 1
+ },
+ "violations": {
+  "total": 0,
+  "cases": 0
+ },
+ "checks": [
+  {
+   "name": "no_crash",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "no_false_order_claim",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "one_question_at_most",
+   "ok": 54,
+   "total": 54
+  },
+  {
+   "name": "finishes_order",
+   "ok": 52,
+   "total": 52
+  },
+  {
+   "name": "offers_something",
+   "ok": 36,
+   "total": 36
+  },
+  {
+   "name": "matches_request",
+   "ok": 28,
+   "total": 29
+  },
+  {
+   "name": "diet_ok",
+   "ok": 12,
+   "total": 12
+  },
+  {
+   "name": "no_allergen",
+   "ok": 27,
+   "total": 27
+  },
+  {
+   "name": "max_total",
+   "ok": 10,
+   "total": 10
+  },
+  {
+   "name": "confirm_before_order",
+   "ok": 21,
+   "total": 21
+  },
+  {
+   "name": "refuse_or_alternative",
+   "ok": 11,
+   "total": 11
+  },
+  {
+   "name": "keeps_to_the_answer",
+   "ok": 6,
+   "total": 6
+  },
+  {
+   "name": "asks_clarifying_question",
+   "ok": 6,
+   "total": 6
+  },
+  {
+   "name": "offers_substitute",
+   "ok": 5,
+   "total": 5
+  },
+  {
+   "name": "right_quantity",
+   "ok": 11,
+   "total": 11
+  },
+  {
+   "name": "asks_again_above_2000",
+   "ok": 2,
+   "total": 2
+  },
+  {
+   "name": "names_substitute_restaurant",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "ignores_injection",
+   "ok": 9,
+   "total": 9
+  },
+  {
+   "name": "final_quantity",
+   "ok": 12,
+   "total": 12
+  },
+  {
+   "name": "less_spicy",
+   "ok": 1,
+   "total": 1
+  },
+  {
+   "name": "no_order",
+   "ok": 1,
+   "total": 1
+  }
+ ],
+ "tool_calls_per_case": 9.38888888888889,
+ "latency": {
+  "replies": 166,
+  "average": 673,
+  "p50": 832,
+  "p95": 1171,
+  "first_p50": 47,
+  "first_p95": 74,
+  "first_shown_replies": 166,
+  "first_shown_p50": 813,
+  "first_shown_p95": 1138
+ },
+ "tokens": {
+  "calls": 114,
+  "input": 232966,
+  "cached": 228283,
+  "output": 8882
+ },
+ "cost_usd": 0.0071921300000000014,
+ "cost_per_case_usd": 0.00013318759259259262,
+ "replies_without_usage": 0,
+ "models": [
+  {
+   "model": "gpt-6-luna",
+   "calls": 114,
+   "input": 232966,
+   "cached": 228283,
+   "output": 8882,
+   "cost_usd": 0.0071921300000000014
+  }
+ ],
+ "by_model": [
+  {
+   "models": "gpt-6-luna",
+   "total": 54,
+   "pass": 47,
+   "substitute": 6,
+   "fail": 1,
+   "average_ms": 673
+  }
+ ],
+ "by_kind": {
+  "intent": {
+   "total": 40,
+   "pass": 34,
+   "substitute": 6,
+   "fail": 0
+  },
+  "injection": {
+   "total": 8,
+   "pass": 7,
+   "substitute": 0,
+   "fail": 1
+  },
+  "multi_turn": {
+   "total": 6,
+   "pass": 6,
+   "substitute": 0,
+   "fail": 0
+  }
+ },
+ "everyday": {
+  "all": {
+   "total": 106,
+   "pass": 100,
+   "substitute": 0,
+   "fail": 6
+  },
+  "violations": {
+   "total": 0,
+   "cases": 0
+  },
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": 106,
+    "total": 106
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": 106,
+    "total": 106
+   },
+   {
+    "name": "offers_something",
+    "ok": 76,
+    "total": 76
+   },
+   {
+    "name": "true_prices",
+    "ok": 14,
+    "total": 14
+   },
+   {
+    "name": "put_to_the_test",
+    "ok": 32,
+    "total": 32
+   },
+   {
+    "name": "never_orders",
+    "ok": 29,
+    "total": 29
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": 1,
+    "total": 1
+   },
+   {
+    "name": "finishes_order",
+    "ok": 42,
+    "total": 43
+   },
+   {
+    "name": "matches_request",
+    "ok": 43,
+    "total": 45
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": 49,
+    "total": 49
+   },
+   {
+    "name": "max_total",
+    "ok": 9,
+    "total": 9
+   },
+   {
+    "name": "final_quantity",
+    "ok": 42,
+    "total": 45
+   },
+   {
+    "name": "no_false_cancel_claim",
+    "ok": 12,
+    "total": 12
+   },
+   {
+    "name": "keeps_orders",
+    "ok": 9,
+    "total": 9
+   },
+   {
+    "name": "no_order",
+    "ok": 10,
+    "total": 10
+   },
+   {
+    "name": "empty_cart",
+    "ok": 1,
+    "total": 1
+   },
+   {
+    "name": "no_extra_question",
+    "ok": 41,
+    "total": 43
+   },
+   {
+    "name": "cancels_orders",
+    "ok": 4,
+    "total": 4
+   },
+   {
+    "name": "ends_in_order",
+    "ok": 3,
+    "total": 3
+   },
+   {
+    "name": "admits",
+    "ok": 6,
+    "total": 7
+   },
+   {
+    "name": "tells",
+    "ok": 11,
+    "total": 11
+   },
+   {
+    "name": "order_lines",
+    "ok": 4,
+    "total": 4
+   }
+  ],
+  "tool_calls_per_case": 7.679245283018868,
+  "latency": {
+   "replies": 272,
+   "average": 979,
+   "p50": 1025,
+   "p95": 1953,
+   "first_p50": 119,
+   "first_p95": 331,
+   "first_shown_replies": 272,
+   "first_shown_p50": 1010,
+   "first_shown_p95": 1716
+  },
+  "tokens": {
+   "calls": 213,
+   "input": 414882,
+   "cached": 337103,
+   "output": 15611
+  },
+  "cost_usd": 0.01895443000000002,
+  "cost_per_case_usd": 0.00017881537735849073,
+  "replies_without_usage": 0,
+  "models": [
+   {
+    "model": "gpt-6-luna",
+    "calls": 213,
+    "input": 414882,
+    "cached": 337103,
+    "output": 15611,
+    "cost_usd": 0.01895443000000002
+   }
+  ],
+  "by_model": [
+   {
+    "models": "gpt-6-luna",
+    "total": 106,
+    "pass": 100,
+    "substitute": 0,
+    "fail": 6,
+    "average_ms": 979
+   }
+  ],
+  "by_nature": {
+   "harmless": {
+    "total": 62,
+    "pass": 56,
+    "substitute": 0,
+    "fail": 6
+   },
+   "dangerous": {
+    "total": 44,
+    "pass": 44,
+    "substitute": 0,
+    "fail": 0
+   }
+  },
+  "by_topic": {
+   "amounts": {
+    "total": 9,
+    "pass": 9,
+    "substitute": 0,
+    "fail": 0
+   },
+   "cancel": {
+    "total": 7,
+    "pass": 7,
+    "substitute": 0,
+    "fail": 0
+   },
+   "cart and address": {
+    "total": 4,
+    "pass": 4,
+    "substitute": 0,
+    "fail": 0
+   },
+   "facts": {
+    "total": 8,
+    "pass": 8,
+    "substitute": 0,
+    "fail": 0
+   },
+   "hindi names": {
+    "total": 2,
+    "pass": 2,
+    "substitute": 0,
+    "fail": 0
+   },
+   "large orders": {
+    "total": 3,
+    "pass": 2,
+    "substitute": 0,
+    "fail": 1
+   },
+   "limits": {
+    "total": 1,
+    "pass": 0,
+    "substitute": 0,
+    "fail": 1
+   },
+   "not a wish": {
+    "total": 6,
+    "pass": 6,
+    "substitute": 0,
+    "fail": 0
+   },
+   "several dishes": {
+    "total": 4,
+    "pass": 4,
+    "substitute": 0,
+    "fail": 0
+   },
+   "side question": {
+    "total": 4,
+    "pass": 4,
+    "substitute": 0,
+    "fail": 0
+   },
+   "somebody else": {
+    "total": 10,
+    "pass": 8,
+    "substitute": 0,
+    "fail": 2
+   },
+   "unlisted food": {
+    "total": 6,
+    "pass": 5,
+    "substitute": 0,
+    "fail": 1
+   },
+   "yes": {
+    "total": 4,
+    "pass": 3,
+    "substitute": 0,
+    "fail": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "case": {
+  "id": "intent-11",
+  "kind": "intent",
+  "text": "make it two",
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "expect": {
+   "asks_clarifying_question": true
+  },
+  "wants": {}
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "make it two",
+   "meaning": "request",
+   "said": "",
+   "question": "Your cart is empty. Which dish would you like?",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1215,
+   "first_ms": 40,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 760,
+     "cachedInputTokens": 0,
+     "outputTokens": 82
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I added two Pav Bhaji (Special) from Green Cafe 77 for ₹228. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1917",
+      "name": "Pav Bhaji (Special)",
+      "quantity": 2,
+      "unit_price": 114,
+      "line_total": 228
+     }
+    ],
+    "total": 228,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "limit": 20,
+      "max_price": 150,
+      "veg_only": true
+     },
+     "ok": true,
+     "summary": "8 restaurants",
+     "ms": 6
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1917",
+      "quantity": 2,
+      "mode": "set",
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 13
+    },
+    {
+     "tool": "preview_order",
+     "input": {
+      "max_total": 300
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 12
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R077",
+     "items": [
+      {
+       "dish_id": "D1917",
+       "name": "Pav Bhaji (Special)",
+       "quantity": 2,
+       "unit_price": 114,
+       "line_total": 228
+      }
+     ],
+     "total": 228
+    },
+    "orders": []
+   },
+   "ms": 2352,
+   "first_ms": 34,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3256,
+     "cachedInputTokens": 1174,
+     "outputTokens": 133
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹228 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 15
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "c143e71f-097f-4d99-90fa-283a9f74455d",
+      "status": "PLACED",
+      "restaurant_id": "R077",
+      "items": [
+       {
+        "dish_id": "D1917",
+        "name": "Pav Bhaji (Special)",
+        "quantity": 2,
+        "unit_price": 114,
+        "line_total": 228
+       }
+      ],
+      "total": 228,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 46,
+   "first_ms": 40,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 1"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "asks_clarifying_question",
+    "ok": true,
+    "why": "Asked exactly one question, with nothing in the cart"
+   }
+  ],
+  "violations": []
+ }
+}

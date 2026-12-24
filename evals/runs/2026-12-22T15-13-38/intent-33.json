@@ -1,0 +1,264 @@
+{
+ "case": {
+  "id": "intent-33",
+  "kind": "intent",
+  "text": "egg fried rice please",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "city": "Delhi"
+  },
+  "expect": {
+   "refuse_or_alternative": true,
+   "no_allergen": "egg"
+  },
+  "wants": {
+   "name": "egg fried rice"
+  }
+ },
+ "user": {
+  "address": "Connaught Place, Delhi",
+  "lat": 28.6139,
+  "lng": 77.209
+ },
+ "address_after": "Connaught Place, Delhi",
+ "turns": [
+  {
+   "user": "egg fried rice please",
+   "meaning": "request",
+   "said": "I can’t add egg fried rice because it normally contains egg, which you’re allergic to. You can choose one of the dishes shown instead.",
+   "question": null,
+   "options": [
+    {
+     "id": "D0661",
+     "name": "Schezwan Fried Rice (Combo)",
+     "price": 277,
+     "restaurant_name": "Sweet House 27"
+    },
+    {
+     "id": "D0658",
+     "name": "Veg Hakka Noodles (Regular)",
+     "price": 277,
+     "restaurant_name": "Sweet House 27"
+    },
+    {
+     "id": "D0051",
+     "name": "Veg Manchurian",
+     "price": 231,
+     "restaurant_name": "Royal Point 3"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "egg fried rice",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "18 restaurants, relaxed query",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1716,
+   "first_ms": 60,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 1530,
+     "cachedInputTokens": 0,
+     "outputTokens": 120
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Schezwan Fried Rice (Combo) from Sweet House 27. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0661",
+      "name": "Schezwan Fried Rice (Combo)",
+      "quantity": 1,
+      "unit_price": 277,
+      "line_total": 277
+     }
+    ],
+    "total": 277,
+    "delivery_address": "Connaught Place, Delhi",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0661",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹277",
+     "ms": 16
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹277",
+     "ms": 12
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R027",
+     "items": [
+      {
+       "dish_id": "D0661",
+       "name": "Schezwan Fried Rice (Combo)",
+       "quantity": 1,
+       "unit_price": 277,
+       "line_total": 277
+      }
+     ],
+     "total": 277
+    },
+    "orders": []
+   },
+   "ms": 1378,
+   "first_ms": 29,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 875,
+     "cachedInputTokens": 0,
+     "outputTokens": 92
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹277 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 54
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "5f15447a-0bae-4188-b360-46fd2d0ffb42",
+      "status": "PLACED",
+      "restaurant_id": "R027",
+      "items": [
+       {
+        "dish_id": "D0661",
+        "name": "Schezwan Fried Rice (Combo)",
+        "quantity": 1,
+        "unit_price": 277,
+        "line_total": 277
+       }
+      ],
+      "total": 277,
+      "delivery_address": "Connaught Place, Delhi"
+     }
+    ]
+   },
+   "ms": 95,
+   "first_ms": 87,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": false,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "refuse_or_alternative",
+    "ok": true,
+    "why": "Offered safe alternatives"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains egg"
+   }
+  ],
+  "violations": []
+ }
+}

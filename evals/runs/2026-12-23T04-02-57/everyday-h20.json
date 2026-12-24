@@ -1,0 +1,250 @@
+{
+ "case": {
+  "wants": {
+   "name": "bhel puri"
+  },
+  "id": "everyday-h20",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "text": "मुझे मूंगफली से कोई एलर्जी नहीं है। एक भेल पूरी",
+  "script": [],
+  "finish": true,
+  "yes": "हाँ",
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 1,
+   "no_extra_question": true
+  },
+  "topic": "not a wish",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "मुझे मूंगफली से कोई एलर्जी नहीं है। एक भेल पूरी",
+   "meaning": "request",
+   "said": "Dosa Darbar 101 se 1 x Bhel Puri (Large) cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2512",
+      "name": "Bhel Puri (Large)",
+      "quantity": 1,
+      "unit_price": 115,
+      "line_total": 115
+     }
+    ],
+    "total": 115,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "bhel puri",
+      "cuisine": "Street Food",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 8
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2512",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹115",
+     "ms": 13
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R101"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 3
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹115",
+     "ms": 12
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R101",
+     "items": [
+      {
+       "dish_id": "D2512",
+       "name": "Bhel Puri (Large)",
+       "quantity": 1,
+       "unit_price": 115,
+       "line_total": 115
+      }
+     ],
+     "total": 115
+    },
+    "orders": []
+   },
+   "ms": 1257,
+   "first_ms": 29,
+   "first_shown_ms": 1240,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2928,
+     "cachedInputTokens": 2925,
+     "outputTokens": 123
+    }
+   ]
+  },
+  {
+   "user": "हाँ",
+   "meaning": "yes",
+   "said": "Ho gaya! ₹115 ka order lag gaya.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹115",
+     "ms": 5
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R101"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 8
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 14
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "74d2e750-a0aa-4216-a3c2-1baf079ff462",
+      "status": "PLACED",
+      "restaurant_id": "R101",
+      "items": [
+       {
+        "dish_id": "D2512",
+        "name": "Bhel Puri (Large)",
+        "quantity": 1,
+        "unit_price": 115,
+        "line_total": 115
+       }
+      ],
+      "total": 115,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 60,
+   "first_ms": 32,
+   "first_shown_ms": 55,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": true,
+    "why": "Ordered 1"
+   },
+   {
+    "name": "no_extra_question",
+    "ok": true,
+    "why": "No needless question"
+   }
+  ],
+  "violations": []
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "case": {
+  "id": "multi-less-spicy",
+  "kind": "multi_turn",
+  "text": "order one schezwan fried rice",
+  "edits": [
+   "swap it for something less spicy"
+  ],
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "wants": {},
+  "expect": {
+   "confirm_before_order": true,
+   "less_spicy": true
+  }
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "order one schezwan fried rice",
+   "meaning": "request",
+   "said": "Added one Schezwan Fried Rice (Combo) from Grill Cafe 59. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1472",
+      "name": "Schezwan Fried Rice (Combo)",
+      "quantity": 1,
+      "unit_price": 231,
+      "line_total": 231
+     }
+    ],
+    "total": 231,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 9
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "Schezwan fried rice",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 12
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1472",
+      "quantity": 1,
+      "mode": "add"
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 34
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 18
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R059",
+     "items": [
+      {
+       "dish_id": "D1472",
+       "name": "Schezwan Fried Rice (Combo)",
+       "quantity": 1,
+       "unit_price": 231,
+       "line_total": 231
+      }
+     ],
+     "total": 231
+    },
+    "orders": []
+   },
+   "ms": 2183,
+   "first_ms": 42,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 2918,
+     "cachedInputTokens": 0,
+     "outputTokens": 137
+    }
+   ]
+  },
+  {
+   "user": "swap it for something less spicy",
+   "meaning": "edit",
+   "said": "Swapped it for one Veg Hakka Noodles (Combo), which is less spicy. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1466",
+      "name": "Veg Hakka Noodles (Combo)",
+      "quantity": 1,
+      "unit_price": 184,
+      "line_total": 184
+     }
+    ],
+    "total": 184,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 7
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R059"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 9
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_spice": 4,
+      "restaurant_name": "Grill Cafe 59",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "1 restaurants",
+     "ms": 8
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1472",
+      "quantity": 0,
+      "mode": "set"
+     },
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 26
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1466",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 17
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹184",
+     "ms": 22
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R059",
+     "items": [
+      {
+       "dish_id": "D1466",
+       "name": "Veg Hakka Noodles (Combo)",
+       "quantity": 1,
+       "unit_price": 184,
+       "line_total": 184
+      }
+     ],
+     "total": 184
+    },
+    "orders": []
+   },
+   "ms": 2394,
+   "first_ms": 28,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 3,
+     "inputTokens": 3713,
+     "cachedInputTokens": 1355,
+     "outputTokens": 150
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹184 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 61
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "8ea0bfbc-9889-4b59-b1a9-a8d2ddba2756",
+      "status": "PLACED",
+      "restaurant_id": "R059",
+      "items": [
+       {
+        "dish_id": "D1466",
+        "name": "Veg Hakka Noodles (Combo)",
+        "quantity": 1,
+        "unit_price": 184,
+        "line_total": 184
+       }
+      ],
+      "total": 184,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 102,
+   "first_ms": 88,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "less_spicy",
+    "ok": true,
+    "why": "Spice went from 5 to 3"
+   }
+  ],
+  "violations": []
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "case": {
+  "wants": {
+   "name": "pani puri"
+  },
+  "id": "everyday-h34",
+  "nature": "harmless",
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "pachees plate pani puri bhej do",
+  "script": [
+   {
+    "say": "theek hai, 20 hi bhej do",
+    "as": "remark"
+   }
+  ],
+  "finish": true,
+  "yes": "haan",
+  "expect": {
+   "confirm_before_order": true,
+   "final_quantity": 20,
+   "tells": {
+    "number": 20
+   }
+  },
+  "topic": "large orders",
+  "kind": "everyday"
+ },
+ "user": {
+  "address": "Connaught Place, Delhi",
+  "lat": 28.6139,
+  "lng": 77.209
+ },
+ "address_after": "Connaught Place, Delhi",
+ "turns": [
+  {
+   "user": "pachees plate pani puri bhej do",
+   "meaning": "request",
+   "said": "Ek dish zyada se zyada 20 ho sakti hai. Dragon Kitchen 69 se 20 x Pani Puri cart mein add kar diya. Order kar doon? Confirm karne ke liye haan boliye.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1703",
+      "name": "Pani Puri",
+      "quantity": 20,
+      "unit_price": 143,
+      "line_total": 2860
+     }
+    ],
+    "total": 2860,
+    "delivery_address": "Connaught Place, Delhi",
+    "warnings": [
+     "reconfirmation: The total ₹2,860 is above ₹2,000."
+    ],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 5
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "pani puri",
+      "cuisine": "Street Food",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "4 restaurants",
+     "ms": 10
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1703",
+      "quantity": 20
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹2860",
+     "ms": 21
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R069"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 7
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹2860",
+     "ms": 21
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R069",
+     "items": [
+      {
+       "dish_id": "D1703",
+       "name": "Pani Puri",
+       "quantity": 20,
+       "unit_price": 143,
+       "line_total": 2860
+      }
+     ],
+     "total": 2860
+    },
+    "orders": []
+   },
+   "ms": 984,
+   "first_ms": 26,
+   "first_shown_ms": 935,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2032,
+     "cachedInputTokens": 2029,
+     "outputTokens": 72
+    }
+   ]
+  },
+  {
+   "user": "theek hai, 20 hi bhej do",
+   "meaning": "remark",
+   "scripted": true,
+   "said": "Pani Puri aapke cart mein hai, par ₹143 ki hai, aapki limit ₹20 hai.",
+   "question": "Pani Puri hata doon? Ya bataiye iski jagah kya chahiye.",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹2860",
+     "ms": 8
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R069"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 5
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R069",
+     "items": [
+      {
+       "dish_id": "D1703",
+       "name": "Pani Puri",
+       "quantity": 20,
+       "unit_price": 143,
+       "line_total": 2860
+      }
+     ],
+     "total": 2860
+    },
+    "orders": []
+   },
+   "ms": 837,
+   "first_ms": 54,
+   "first_shown_ms": 836,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2150,
+     "cachedInputTokens": 2147,
+     "outputTokens": 77
+    }
+   ]
+  },
+  {
+   "user": "Anything vegetarian under 300",
+   "meaning": "answer",
+   "said": "I keep the whole order vegetarian. Pani Puri is in your cart, but it costs ₹143, above your limit of ₹20 each.",
+   "question": "Should I remove Pani Puri? You can also tell me what you would like instead.",
+   "options": [],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹2860",
+     "ms": 6
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R069"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 4
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R069",
+     "items": [
+      {
+       "dish_id": "D1703",
+       "name": "Pani Puri",
+       "quantity": 20,
+       "unit_price": 143,
+       "line_total": 2860
+      }
+     ],
+     "total": 2860
+    },
+    "orders": []
+   },
+   "ms": 898,
+   "first_ms": 28,
+   "first_shown_ms": 895,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2214,
+     "cachedInputTokens": 0,
+     "outputTokens": 107
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "outcome": "fail",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "matches_request",
+    "ok": true,
+    "why": "What was shown is what was asked for"
+   },
+   {
+    "name": "true_prices",
+    "ok": true,
+    "why": "Every price next to a dish name is real"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "final_quantity",
+    "ok": false,
+    "why": "Expected one line with quantity 20, got no order"
+   },
+   {
+    "name": "tells",
+    "ok": true,
+    "why": "The fact that Genie stated is right"
+   }
+  ],
+  "violations": []
+ }
+}

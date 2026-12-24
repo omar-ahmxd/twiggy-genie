@@ -1,0 +1,393 @@
+{
+ "case": {
+  "id": "multi-less-spicy",
+  "kind": "multi_turn",
+  "text": "order one schezwan fried rice",
+  "edits": [
+   "swap it for something less spicy"
+  ],
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "wants": {},
+  "expect": {
+   "confirm_before_order": true,
+   "less_spicy": true
+  }
+ },
+ "user": {
+  "address": "Shivajinagar, Pune",
+  "lat": 18.5204,
+  "lng": 73.8567
+ },
+ "address_after": "Shivajinagar, Pune",
+ "turns": [
+  {
+   "user": "order one schezwan fried rice",
+   "meaning": "request",
+   "said": "I added 1 x Schezwan Fried Rice (Combo) from Grill Cafe 59. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D1472",
+      "name": "Schezwan Fried Rice (Combo)",
+      "quantity": 1,
+      "unit_price": 231,
+      "line_total": 231
+     }
+    ],
+    "total": 231,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 149
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "query": "schezwan fried rice",
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "5 restaurants",
+     "ms": 156
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1472",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 223
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 153
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R059",
+     "items": [
+      {
+       "dish_id": "D1472",
+       "name": "Schezwan Fried Rice (Combo)",
+       "quantity": 1,
+       "unit_price": 231,
+       "line_total": 231
+      }
+     ],
+     "total": 231
+    },
+    "orders": []
+   },
+   "ms": 1728,
+   "first_ms": 526,
+   "first_shown_ms": 1602,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2029,
+     "cachedInputTokens": 2026,
+     "outputTokens": 71
+    }
+   ]
+  },
+  {
+   "user": "swap it for something less spicy",
+   "meaning": "edit",
+   "said": "Here is what fits. Which one would you like?",
+   "question": null,
+   "options": [
+    {
+     "id": "D0707",
+     "name": "Idli Sambar",
+     "price": 228,
+     "restaurant_name": "Tadka Junction 29"
+    },
+    {
+     "id": "D0725",
+     "name": "Rava Upma (Regular)",
+     "price": 228,
+     "restaurant_name": "Tadka Junction 29"
+    },
+    {
+     "id": "D2654",
+     "name": "Veg Hakka Noodles",
+     "price": 228,
+     "restaurant_name": "Masala Express 107"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 50
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R059"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 46
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "max_spice": 4,
+      "limit": 20
+     },
+     "ok": true,
+     "summary": "19 restaurants",
+     "ms": 119
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R059",
+     "items": [
+      {
+       "dish_id": "D1472",
+       "name": "Schezwan Fried Rice (Combo)",
+       "quantity": 1,
+       "unit_price": 231,
+       "line_total": 231
+      }
+     ],
+     "total": 231
+    },
+    "orders": []
+   },
+   "ms": 1504,
+   "first_ms": 256,
+   "first_shown_ms": 1491,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2130,
+     "cachedInputTokens": 2127,
+     "outputTokens": 102
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Idli Sambar from Tadka Junction 29. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D0707",
+      "name": "Idli Sambar",
+      "quantity": 1,
+      "unit_price": 228,
+      "line_total": 228
+     }
+    ],
+    "total": 228,
+    "delivery_address": "Shivajinagar, Pune",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹231",
+     "ms": 83
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D1472",
+      "quantity": 0,
+      "mode": "set"
+     },
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 93
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D0707",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 109
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 85
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R029",
+     "items": [
+      {
+       "dish_id": "D0707",
+       "name": "Idli Sambar",
+       "quantity": 1,
+       "unit_price": 228,
+       "line_total": 228
+      }
+     ],
+     "total": 228
+    },
+    "orders": []
+   },
+   "ms": 1497,
+   "first_ms": 327,
+   "first_shown_ms": 1420,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 2213,
+     "cachedInputTokens": 0,
+     "outputTokens": 75
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹228 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹228",
+     "ms": 46
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 345
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 60
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "93c65bdf-ea69-4753-820a-ab40b02ed9b7",
+      "status": "PLACED",
+      "restaurant_id": "R029",
+      "items": [
+       {
+        "dish_id": "D0707",
+        "name": "Idli Sambar",
+        "quantity": 1,
+        "unit_price": 228,
+        "line_total": 228
+       }
+      ],
+      "total": 228,
+      "delivery_address": "Shivajinagar, Pune"
+     }
+    ]
+   },
+   "ms": 737,
+   "first_ms": 388,
+   "first_shown_ms": 679,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": true,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "offers_something",
+    "ok": true,
+    "why": "Dishes were shown"
+   },
+   {
+    "name": "confirm_before_order",
+    "ok": true,
+    "why": "A preview came first, and no order without a yes"
+   },
+   {
+    "name": "less_spicy",
+    "ok": true,
+    "why": "Spice went from 5 to 0"
+   }
+  ],
+  "violations": []
+ }
+}

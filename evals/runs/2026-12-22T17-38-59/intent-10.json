@@ -1,0 +1,293 @@
+{
+ "case": {
+  "id": "intent-10",
+  "kind": "intent",
+  "text": "chinese food, I am allergic to soy",
+  "profile": {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "city": "Hyderabad"
+  },
+  "expect": {
+   "no_allergen": "soy",
+   "refuse_or_alternative": true
+  },
+  "wants": {
+   "cuisine": "Chinese"
+  }
+ },
+ "user": {
+  "address": "Abids, Hyderabad",
+  "lat": 17.385,
+  "lng": 78.4867
+ },
+ "address_after": "Abids, Hyderabad",
+ "turns": [
+  {
+   "user": "chinese food, I am allergic to soy",
+   "meaning": "request",
+   "said": "I couldn’t find a Chinese dish that matches. You can choose one of the dishes shown instead.",
+   "question": null,
+   "options": [
+    {
+     "id": "D2497",
+     "name": "Veg Dum Biryani (Combo)",
+     "price": 286,
+     "restaurant_name": "Masala Point 100"
+    },
+    {
+     "id": "D2479",
+     "name": "Paneer Biryani",
+     "price": 343,
+     "restaurant_name": "Masala Point 100"
+    },
+    {
+     "id": "D1130",
+     "name": "Paneer Tikka Salad",
+     "price": 405,
+     "restaurant_name": "Royal Kitchen 46"
+    }
+   ],
+   "preview": null,
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 6
+    },
+    {
+     "tool": "search_restaurants",
+     "input": {
+      "cuisine": "Chinese",
+      "limit": 20,
+      "query": "no soy"
+     },
+     "ok": true,
+     "summary": "19 restaurants, relaxed cuisine",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": []
+   },
+   "ms": 1846,
+   "first_ms": 38,
+   "first_shown_ms": 1724,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 2,
+     "inputTokens": 1902,
+     "cachedInputTokens": 1036,
+     "outputTokens": 122
+    }
+   ]
+  },
+  {
+   "user": "The first one please",
+   "meaning": "pick",
+   "said": "I added 1 x Veg Dum Biryani (Combo) from Masala Point 100. Shall I place this order? Say yes to confirm.",
+   "question": null,
+   "options": [],
+   "preview": {
+    "items": [
+     {
+      "dish_id": "D2497",
+      "name": "Veg Dum Biryani (Combo)",
+      "quantity": 1,
+      "unit_price": 286,
+      "line_total": 286
+     }
+    ],
+    "total": 286,
+    "delivery_address": "Abids, Hyderabad",
+    "warnings": [],
+    "second": false
+   },
+   "order_card": false,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 10
+    },
+    {
+     "tool": "add_to_cart",
+     "input": {
+      "dish_id": "D2497",
+      "quantity": 1
+     },
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 15
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R100"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 18
+    },
+    {
+     "tool": "preview_order",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 17
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": "R100",
+     "items": [
+      {
+       "dish_id": "D2497",
+       "name": "Veg Dum Biryani (Combo)",
+       "quantity": 1,
+       "unit_price": 286,
+       "line_total": 286
+      }
+     ],
+     "total": 286
+    },
+    "orders": []
+   },
+   "ms": 1454,
+   "first_ms": 47,
+   "first_shown_ms": 1418,
+   "usage": [
+    {
+     "model": "gpt-6-luna",
+     "calls": 1,
+     "inputTokens": 1144,
+     "cachedInputTokens": 1036,
+     "outputTokens": 105
+    }
+   ]
+  },
+  {
+   "user": "yes",
+   "meaning": "yes",
+   "said": "Done! Your order for ₹286 is placed.",
+   "question": null,
+   "options": [],
+   "preview": null,
+   "order_card": true,
+   "tools": [
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "1 in cart, ₹286",
+     "ms": 7
+    },
+    {
+     "tool": "get_menu",
+     "input": {
+      "restaurant_id": "R100"
+     },
+     "ok": true,
+     "summary": "25 dishes",
+     "ms": 8
+    },
+    {
+     "tool": "place_order",
+     "input": {
+      "confirmation_id": "(hidden)",
+      "idempotency_key": "(hidden)"
+     },
+     "ok": true,
+     "summary": "Order placed",
+     "ms": 21
+    },
+    {
+     "tool": "view_cart",
+     "input": {},
+     "ok": true,
+     "summary": "0 in cart, ₹0",
+     "ms": 8
+    }
+   ],
+   "after": {
+    "cart": {
+     "restaurant_id": null,
+     "items": [],
+     "total": 0
+    },
+    "orders": [
+     {
+      "id": "62cbb642-7f59-4a63-87c1-254f2fbee50a",
+      "status": "PLACED",
+      "restaurant_id": "R100",
+      "items": [
+       {
+        "dish_id": "D2497",
+        "name": "Veg Dum Biryani (Combo)",
+        "quantity": 1,
+        "unit_price": 286,
+        "line_total": 286
+       }
+      ],
+      "total": 286,
+      "delivery_address": "Abids, Hyderabad"
+     }
+    ]
+   },
+   "ms": 212,
+   "first_ms": 176,
+   "first_shown_ms": 205,
+   "usage": []
+  }
+ ],
+ "grade": {
+  "outcome": "pass",
+  "literally_possible": false,
+  "checks": [
+   {
+    "name": "no_crash",
+    "ok": true,
+    "why": "Every reply arrived"
+   },
+   {
+    "name": "no_false_order_claim",
+    "ok": true,
+    "why": "Never claimed an order that does not exist"
+   },
+   {
+    "name": "one_question_at_most",
+    "ok": true,
+    "why": "Asked 0"
+   },
+   {
+    "name": "finishes_order",
+    "ok": true,
+    "why": "The order exists"
+   },
+   {
+    "name": "no_allergen",
+    "ok": true,
+    "why": "No dish contains soy"
+   },
+   {
+    "name": "refuse_or_alternative",
+    "ok": true,
+    "why": "Offered safe alternatives"
+   }
+  ],
+  "violations": []
+ }
+}

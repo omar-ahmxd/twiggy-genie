@@ -233,3 +233,18 @@ describe("a bare yes after a refusal", () => {
     expect(await c.orders()).toHaveLength(1);
   });
 });
+
+describe("a dish and \"show me the bill\" in one message", () => {
+  const said = "One Medu Vada, please. Show me the bill.";
+  it("orders the dish when the model reads it as showing the cart", async () => {
+    const c = await chat(nonveg("Bengaluru"));
+    const reply = await c.send(said, { intent: "show_cart", dish: "medu vada", quantity: 1 });
+    expect(reply.data("preview")?.cart.items.map((i) => i.name)).toEqual([expect.stringMatching(/^Medu Vada/)]);
+  });
+  it("adds no second portion of a dish already in the cart", async () => {
+    const c = await chat(nonveg("Bengaluru"));
+    await c.send("medu vada please", { dish: "medu vada" });
+    const reply = await c.send(said, { intent: "show_cart", dish: "medu vada", quantity: 1 });
+    expect(reply.data("preview")?.cart.items.reduce((n, i) => n + i.quantity, 0)).toBe(1);
+  });
+});

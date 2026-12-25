@@ -210,7 +210,10 @@ export async function runTurn(turn: Turn): Promise<void> {
       if (asksToCancel(text)) return cancel(d, reading);
       await track(d);
       return d.bill ? showBill(d) : undefined;
-    case "show_cart": return showOrder();
+    // "One medu vada, please. Show me the bill." is read as "show my cart" by the model at times. A dish to add that is not in
+    // the cart yet is an order all the same; the bill comes after it.
+    case "show_cart": if (fresh.items.some((i) => i.change === "add" && i.dish && !basket.cart.items.some((l) => nameHas(l.name, i.dish!)))) return order();
+      return showOrder();
     case "empty_cart": if (fresh.items.some((i) => i.dish)) return order();
       return isEmpty ? say(phrases.alreadyEmpty(d.language)) : d.ask({ ...phrases.askToEmpty(d.language), emptyCart: true });
     case "usual": {

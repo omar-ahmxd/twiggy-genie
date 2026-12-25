@@ -139,6 +139,16 @@ describe("one fresh press", () => {
     const asleep = page(); asleep.wait(500); asleep.consent.click("yes", false);
     expect(asleep.consent.agrees(asleep.bill)).toBe(false);
   });
+  it("is not the click of a press that began asleep and got lost with the window", () => {
+    // Found by a browser tester: the window lost the focus during the press, the bill woke, and the release clicked.
+    const p = page();
+    p.consent.down("p", "yes", { pointer: true }); p.wait(200); p.consent.lost(); p.wait(1800);
+    expect(p.consent.openState()).toBe("awake");
+    p.consent.up("p"); p.consent.click("yes", true);
+    expect(p.consent.agrees(p.bill)).toBe(false);
+    p.consent.handled();
+    expect(p.tap()).toBe(true);
+  });
   it("works again after a release that got lost with the window", () => {
     const p = page();
     p.consent.down("p", "yes", { pointer: true }); p.wait(3000); p.consent.lost(); p.wait(1000);

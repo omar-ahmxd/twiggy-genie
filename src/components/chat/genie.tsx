@@ -160,6 +160,9 @@ function Chat({ user }: { user: Profile }) {
    * agreement by the one rule. Everything goes through one gate, which is shut while other work is still running.
    */
   function send(text: string): { sent: boolean; why?: string } {
+    // A bill from "Review and order" or "refresh" is in the store before it is drawn, so `pending` of this render can be
+    // null, or still the old bill. Nobody has seen the new one, so no yes counts until it is drawn and awake.
+    if (billComing.current && holdsYes(text)) return { sent: false, why: WHY_NOT.looking };
     const agrees = (pending !== null && holdsYes(text)) || (openChange && answersChange(text));
     if (agrees && !consent.agreesInWords()) return { sent: false, why: WHY_NOT[consent.openState() ?? "gone"] };
     const sent = !busy && gate(async () => {

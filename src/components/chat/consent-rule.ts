@@ -114,7 +114,9 @@ export function createConsent() {
       const mine = press;
       press = act = null;
       if (mine && mine.pointer === pointer && mine.on === on) act = mine;
-      else if (held.size === 0 && !(mine && pointer)) {
+      // A pointer always goes down before it clicks. A click without that press (it was lost, for example when the window
+      // lost the focus while the button was held) may have begun while the question slept, so it agrees to nothing.
+      else if (held.size === 0 && !pointer) {
         disturb();
         act = { id: "click", on, pointer, saw: awake() };
       }

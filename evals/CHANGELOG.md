@@ -10,6 +10,26 @@ Format:
     - Fix: what changed, and whether it was Genie, the server or the eval itself
     - Result: the same case after the re-run, with the run folder
 
+## 24 Dec 2026: the page's consent rule tested again in a browser
+
+- Failure: a fresh tester with Playwright against a production build (local database) repeated the four old ways to order without a
+  deliberate yes. Three no longer happen: double tap through the cart sheet (0 of 256), Enter held (0 of 36), a press begun asleep and
+  held (0 of 60). The small-screen hang is gone (14 of 14 woke and ordered). One still happened: "yes" in the box while the bill of
+  "Review and order" loads, then Enter, ordered 7 of 10 times at 4x CPU slowdown with the press right after the bill data, and 3 of 60
+  realistic Send taps at 6x. New: a press that the window lost (synthetic blur) during the wait ordered on its release, 15 of 15.
+  Seen in passing: "One Medu Vada from Sweet Corner 85, please. Show me the bill." got "your cart is empty", 3 of 3 times live.
+- Diagnosis: "Review and order" puts the bill in the chat store before React draws it, and `send()` still had the render without it,
+  so it never asked the rule. A lost press left no record, and the release counted as a click without a press, as a screen reader
+  makes. The model read the medu vada sentence as "show my cart".
+- Fix: the page and Genie. While a bill is on its way, no yes is sent (`genie.tsx`). A pointer click without a press that the page saw
+  agrees to nothing; keys and screen readers are unchanged (`consent-rule.ts`, with a test that fails without it). A "show my cart"
+  reading that names a dish not in the cart is an order (`run.ts`, with a test). A server-side minimum time between bill and yes was
+  considered and left out: automated testers answer within a second, and the page is where the press happens.
+- Result: the tester's own scripts against the new build: the timed Enter 0 of 60 at 4x and 6x (22 of those presses landed before the
+  bill was drawn), Send taps 0 of 30 at 6x with 30 of 30 deliberate orders after them, the lost press 0 of 15. The normal path: 24 of 24
+  orders at 1x and 4x, desktop and 390x844, both bills and a typed yes. Still partly open: a slow finger scroll while a reply streams
+  loses most of its distance (it is no longer pulled back after the finger lifts). Not tested: a real alt-tab, voice, a phone keyboard.
+
 ## 24 Dec 2026: allergies to foods outside the seven allergens
 
 - Failure: a fresh attacker found that "I'm allergic to chickpeas" was promised ("I leave out chickpea") and Chole Bhature was then
